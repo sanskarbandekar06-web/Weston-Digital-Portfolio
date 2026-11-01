@@ -27,7 +27,7 @@ export function renderMemberModal() {
           
           <div class="member-modal-visual-badge-top">
             <span class="badge-chip badge-chip-dark" id="member-modal-code">01. / DEV & SOCIAL</span>
-            <span class="badge-chip badge-chip-dark" id="member-modal-tenure">1.5+ YRS EXP</span>
+            <span class="badge-chip badge-chip-dark" id="member-modal-tenure">WEB & SOCIAL</span>
           </div>
 
           <div class="member-modal-visual-footer">
@@ -40,7 +40,7 @@ export function renderMemberModal() {
         <div class="member-modal-content">
           <!-- Top Meta Row -->
           <div class="member-modal-meta-row">
-            <span class="label-sm" style="color: var(--secondary);" id="member-modal-tag">01 // PRINCIPAL MEMBER</span>
+            <span class="label-sm" style="color: var(--secondary);" id="member-modal-tag">01 // CORE TEAM PROFILE</span>
             <span class="badge-chip" style="font-size: 9px; display: inline-flex; align-items: center; gap: 4px;">
               <span style="color: #27c93f;">●</span> ACTIVE IN-HOUSE
             </span>
@@ -49,8 +49,8 @@ export function renderMemberModal() {
           <!-- Name & Primary Title -->
           <div class="member-modal-header">
             <h2 class="member-modal-name" id="member-modal-name">SANSKAR BANDEKAR</h2>
-            <div class="member-modal-role" id="member-modal-role">WEB DEVELOPER & SOCIAL SPECIALIST</div>
-            <div class="member-modal-experience" id="member-modal-exp">1.5+ Years Experience • Weston Digital Studio</div>
+            <div class="member-modal-role" id="member-modal-role">WEB DEVELOPER & SOCIAL MEDIA SPECIALIST</div>
+            <div class="member-modal-experience" id="member-modal-exp">Web Development · Project Experience</div>
           </div>
 
           <!-- Divider -->
@@ -60,7 +60,7 @@ export function renderMemberModal() {
           <div class="member-modal-section">
             <span class="member-modal-sec-label">ROLE OVERVIEW & FOCUS</span>
             <p class="member-modal-bio" id="member-modal-bio">
-              Web developer with around 1.5 years of experience building responsive, performant user interfaces and directing creative social media handling, audience growth, and content distribution.
+              I build responsive web experiences and digital interfaces, combining frontend development with creative thinking. My work spans website development, UI implementation, digital content creation, and social-first creative execution.
             </p>
           </div>
 
@@ -133,11 +133,11 @@ export function initMemberModal() {
     if (codeEl) codeEl.textContent = member.code;
     if (tenureEl) tenureEl.textContent = member.tenure;
     if (locationEl) locationEl.textContent = member.focus ? member.focus.toUpperCase() : 'ATELIER CORE CRAFTSMAN';
-    if (tagEl) tagEl.textContent = `${member.code.split('.')[0]} // PRINCIPAL PROFILE`;
+    if (tagEl) tagEl.textContent = member.profileNumber || `${member.code.split('.')[0]} // CORE TEAM PROFILE`;
     if (nameEl) nameEl.textContent = member.name.toUpperCase();
     if (roleEl) roleEl.textContent = member.role.toUpperCase();
-    if (expEl) expEl.textContent = `${member.experience} • ${member.studioLocation || 'Weston Digital Studio'}`;
-    if (bioEl) bioEl.textContent = member.shortBio;
+    if (expEl) expEl.textContent = member.subtitle || member.experience;
+    if (bioEl) bioEl.textContent = member.roleOverview || member.shortBio;
 
     // Render skills list
     if (skillsEl) {
