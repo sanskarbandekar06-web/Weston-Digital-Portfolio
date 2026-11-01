@@ -361,6 +361,55 @@
   color: var(--primary);
 }
 
+.footer-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-label);
+  font-size: 13.5px !important;
+  font-weight: 600;
+  color: var(--primary) !important;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.footer-email-link:hover {
+  color: var(--secondary) !important;
+  transform: translateX(2px);
+}
+
+.footer-email-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.footer-email-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  background-color: var(--surface-inset);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.footer-email-pill:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background-color: #ffffff;
+}
+
 .footer-whatsapp-link {
   display: inline-flex;
   align-items: center;
