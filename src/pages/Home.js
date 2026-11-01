@@ -520,23 +520,34 @@ export function renderHomePage() {
               <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
                 <div class="form-group">
                   <label class="form-label" for="comm-name">FULL NAME / REPRESENTATIVE</label>
-                  <input type="text" id="comm-name" class="form-input" placeholder="e.g. Maya Thorne" required>
+                  <input type="text" id="comm-name" class="form-input" placeholder="FULL NAME / REPRESENTATIVE" required>
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label" for="comm-org">BRAND / ORGANIZATION</label>
-                  <input type="text" id="comm-org" class="form-input" placeholder="e.g. Atelier Nera" required>
+                  <label class="form-label" for="comm-org">
+                    BRAND / ORGANIZATION NAME <span class="form-optional-tag">(optional)</span>
+                  </label>
+                  <input type="text" id="comm-org" class="form-input" placeholder="BRAND / ORGANIZATION NAME">
                 </div>
               </div>
 
-              <div class="form-group" style="margin-bottom: 1rem;">
-                <label class="form-label" for="comm-email">DIRECT EMAIL ADDRESS</label>
-                <input type="email" id="comm-email" class="form-input" placeholder="maya@ateliernora.com" required>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group">
+                  <label class="form-label" for="comm-phone">CONTACT NUMBER</label>
+                  <input type="tel" id="comm-phone" class="form-input" placeholder="CONTACT NUMBER" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="comm-email">
+                    EMAIL ADDRESS <span class="form-optional-tag">(optional)</span>
+                  </label>
+                  <input type="email" id="comm-email" class="form-input" placeholder="EMAIL ADDRESS">
+                </div>
               </div>
 
               <div class="form-group" style="margin-bottom: 1.5rem;">
                 <label class="form-label" for="comm-brief">PROJECT OBJECTIVE & DESIRED TIMELINE</label>
-                <textarea id="comm-brief" class="form-textarea" rows="4" placeholder="Describe your brand challenge, key timeline milestones, and deliverables envisioned..." required></textarea>
+                <textarea id="comm-brief" class="form-textarea" rows="4" placeholder="PROJECT OBJECTIVE & DESIRED TIMELINE" required></textarea>
               </div>
 
               <div style="display: flex; align-items: center; gap: 1rem;">
@@ -632,17 +643,55 @@ export function initHomeEvents() {
   window.handleCommissionSubmit = async (form) => {
     const submitBtn = form.querySelector('button[type="submit"]');
     const name = form.querySelector('#comm-name')?.value?.trim();
-    const org = form.querySelector('#comm-org')?.value?.trim() || 'Independent';
+    const org = form.querySelector('#comm-org')?.value?.trim();
+    const phone = form.querySelector('#comm-phone')?.value?.trim();
     const email = form.querySelector('#comm-email')?.value?.trim();
     const brief = form.querySelector('#comm-brief')?.value?.trim();
+
+    // Clear previous error states
+    form.querySelectorAll('.form-input, .form-textarea').forEach(el => el.classList.remove('error'));
+
+    // Mandatory Field Validations with dedicated user alerts
+    if (!name) {
+      const input = form.querySelector('#comm-name');
+      if (input) {
+        input.classList.add('error');
+        input.focus();
+        input.addEventListener('input', () => input.classList.remove('error'), { once: true });
+      }
+      if (window.showToast) window.showToast('Please fill out your Full Name / Representative.');
+      return;
+    }
+
+    if (!phone) {
+      const input = form.querySelector('#comm-phone');
+      if (input) {
+        input.classList.add('error');
+        input.focus();
+        input.addEventListener('input', () => input.classList.remove('error'), { once: true });
+      }
+      if (window.showToast) window.showToast('Please fill out your Contact Number.');
+      return;
+    }
 
     const selectedPills = Array.from(
       form.querySelectorAll('#form-discipline-pills .filter-pill.active')
     ).map(p => p.getAttribute('data-val') || p.innerText.trim());
-    const disciplinesStr = selectedPills.length > 0 ? selectedPills.join(', ') : 'Web Development';
+    
+    if (selectedPills.length === 0) {
+      if (window.showToast) window.showToast('Please select at least one discipline required.');
+      return;
+    }
+    const disciplinesStr = selectedPills.join(', ');
 
-    if (!name || !email || !brief) {
-      if (window.showToast) window.showToast('Please complete all required fields.');
+    if (!brief) {
+      const textarea = form.querySelector('#comm-brief');
+      if (textarea) {
+        textarea.classList.add('error');
+        textarea.focus();
+        textarea.addEventListener('input', () => textarea.classList.remove('error'), { once: true });
+      }
+      if (window.showToast) window.showToast('Please fill out your Project Objective & Desired Timeline.');
       return;
     }
 
@@ -659,8 +708,9 @@ WESTON DIGITAL — PROJECT ENQUIRY DOSSIER
 
 1. CLIENT DOSSIER:
 • Client / Representative : ${name}
-• Brand / Organization   : ${org}
-• Direct Email Address   : ${email}
+• Contact Number         : ${phone}
+• Email Address          : ${email || 'Not provided (Optional)'}
+• Brand / Organization   : ${org || 'Not provided (Optional)'}
 • Submission Timestamp   : ${timestamp} (IST)
 
 2. ENQUIRY SPECIFICATION:
@@ -692,12 +742,13 @@ Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          _subject: `[Weston Digital Enquiry] ${name} — ${org}`,
+          _subject: `[Weston Digital Enquiry] ${name}${org ? ' — ' + org : ''}`,
           _template: 'table',
-          _replyto: email,
+          _replyto: email || 'digitalweston@outlook.com',
           'Full Name': name,
-          'Brand / Organization': org,
-          'Direct Email': email,
+          'Contact Number': phone,
+          'Email Address': email || 'Not provided (Optional)',
+          'Brand / Organization': org || 'Not provided (Optional)',
           'Disciplines Required': disciplinesStr,
           'Project Brief': brief,
           'Formatted Dossier': structuredBrief
@@ -708,12 +759,12 @@ Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
     }
 
     // 2. Client-side mailto trigger backup
-    const mailtoSubject = encodeURIComponent(`[Project Enquiry] ${name} — ${org}`);
+    const mailtoSubject = encodeURIComponent(`[Project Enquiry] ${name}${org ? ' — ' + org : ''}`);
     const mailtoBody = encodeURIComponent(structuredBrief);
     const mailtoUrl = `mailto:digitalweston@outlook.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     // 3. WhatsApp notification URLs
-    const waText = encodeURIComponent(`*New Project Enquiry — Weston Digital*\n\n*Client:* ${name} (${org})\n*Email:* ${email}\n*Disciplines:* ${disciplinesStr}\n\n*Brief:* ${brief}`);
+    const waText = encodeURIComponent(`*New Project Enquiry — Weston Digital*\n\n*Client:* ${name}\n*Contact:* ${phone}\n*Email:* ${email || 'N/A'}\n*Brand:* ${org || 'N/A'}\n*Disciplines:* ${disciplinesStr}\n\n*Brief:* ${brief}`);
     const waUrl1 = `https://wa.me/919867009590?text=${waText}`;
     const waUrl2 = `https://wa.me/919225255941?text=${waText}`;
 
@@ -736,7 +787,7 @@ Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
           </div>
 
           <p style="font-size: 13.5px; line-height: 1.6; color: var(--on-surface); margin-bottom: 1rem;">
-            Thank you, <strong>${name}</strong>. Your enquiry for <strong>${org}</strong> has been formatted and staged for direct review by the principal craftsmen at Weston Digital.
+            Thank you, <strong>${name}</strong>. Your enquiry${org ? ` for <strong>${org}</strong>` : ''} has been formatted and staged for direct review by the principal craftsmen at Weston Digital.
           </p>
 
           <div style="background: rgba(0,0,0,0.03); border: 1px solid var(--hairline); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-family: var(--font-mono, monospace); font-size: 11px; line-height: 1.6; color: var(--on-surface-variant); white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
