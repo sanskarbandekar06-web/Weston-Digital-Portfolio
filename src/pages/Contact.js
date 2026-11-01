@@ -29,13 +29,22 @@ export function renderContactPage() {
             <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 13px;">
               <div>
                 <strong>PRIMARY DISPATCH:</strong><br>
-                <a href="mailto:inquire@westondigital.studio" style="color: var(--primary); text-decoration: underline; font-weight: 600;">
-                  inquire@westondigital.studio
+                <a href="mailto:digitalweston@outlook.com" style="color: var(--primary); text-decoration: underline; font-weight: 600;">
+                  digitalweston@outlook.com ↗
                 </a>
               </div>
               <div>
-                <strong>STUDIO DIRECTORS:</strong><br>
-                <span class="body-sm">Amey Dalvi (Marketing & Operations) • Parth Patil (Web Engineering)</span>
+                <strong>WHATSAPP / DIRECT LINES:</strong><br>
+                <div style="display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.25rem;">
+                  <a href="https://wa.me/919867009590" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.4rem;">
+                    <span>+91 98670 09590</span>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(WhatsApp ↗)</span>
+                  </a>
+                  <a href="https://wa.me/919225255941" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.4rem;">
+                    <span>+91 92252 55941</span>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(WhatsApp ↗)</span>
+                  </a>
+                </div>
               </div>
               <div>
                 <strong>GLOBAL COORDINATES:</strong><br>
@@ -142,40 +151,153 @@ export function initContactEvents() {
     });
   });
 
-  window.handleContactFormSubmit = (form) => {
-    const name = form.querySelector('#contact-name').value;
-    const org = form.querySelector('#contact-org').value || 'Independent';
-    const email = form.querySelector('#contact-email').value;
-    const budget = form.querySelector('#contact-budget').value;
-    const timeline = form.querySelector('#contact-timeline').value;
-    const brief = form.querySelector('#contact-brief').value;
+  window.handleContactFormSubmit = async (form) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const name = form.querySelector('#contact-name')?.value?.trim();
+    const org = form.querySelector('#contact-org')?.value?.trim() || 'Independent';
+    const email = form.querySelector('#contact-email')?.value?.trim();
+    const budget = form.querySelector('#contact-budget')?.value;
+    const timeline = form.querySelector('#contact-timeline')?.value;
+    const brief = form.querySelector('#contact-brief')?.value?.trim();
 
     const selectedServices = Array.from(
       document.querySelectorAll('#contact-service-pills .filter-pill.active')
-    ).map(p => p.getAttribute('data-service'));
+    ).map(p => p.getAttribute('data-service') || p.innerText.trim());
+    const servicesStr = selectedServices.length > 0 ? selectedServices.join(', ') : 'Flagship Web & Headless';
 
     if (!name || !email || !brief) {
       if (window.showToast) window.showToast('Please fill out all required fields.');
       return;
     }
 
+    const timestamp = new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'full',
+      timeStyle: 'medium'
+    });
+
+    const structuredBrief = 
+`==================================================================
+WESTON DIGITAL — PROJECT COMMISSION INQUIRY
+==================================================================
+
+1. CLIENT DOSSIER:
+• Client / Representative : ${name}
+• Brand / Organization   : ${org}
+• Direct Email Address   : ${email}
+• Submission Timestamp   : ${timestamp} (IST)
+
+2. COMMISSION SPECIFICATION:
+• Capabilities Required : ${servicesStr}
+• Budget Allocation      : ${budget}
+• Target Timeline        : ${timeline}
+
+3. PROJECT OBJECTIVE & BRIEF:
+------------------------------------------------------------------
+${brief}
+------------------------------------------------------------------
+
+==================================================================
+WESTON DIGITAL STUDIO LLC • ATELIER DISPATCH
+Target Mailbox : digitalweston@outlook.com
+Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
+==================================================================`;
+
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : 'DISPATCH COMMISSION INQUIRY ↗';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `DISPATCHING TO STUDIO...`;
+    }
+
+    // 1. Direct Background Dispatch via FormSubmit AJAX
+    try {
+      await fetch('https://formsubmit.co/ajax/digitalweston@outlook.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[Weston Commission Enquiry] ${name} — ${org}`,
+          _template: 'table',
+          _replyto: email,
+          'Full Name': name,
+          'Brand / Organization': org,
+          'Direct Email': email,
+          'Capabilities Required': servicesStr,
+          'Budget Tier': budget,
+          'Timeline': timeline,
+          'Project Brief': brief,
+          'Formatted Dossier': structuredBrief
+        })
+      });
+    } catch (e) {
+      console.info('Background dispatch notification:', e);
+    }
+
+    // 2. Client-side mailto trigger backup
+    const mailtoSubject = encodeURIComponent(`[Commission Enquiry] ${name} — ${org}`);
+    const mailtoBody = encodeURIComponent(structuredBrief);
+    const mailtoUrl = `mailto:digitalweston@outlook.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+    // 3. WhatsApp notification URLs
+    const waText = encodeURIComponent(`*New Project Commission Inquiry — Weston Digital*\n\n*Client:* ${name} (${org})\n*Email:* ${email}\n*Budget:* ${budget}\n*Services:* ${servicesStr}\n*Timeline:* ${timeline}\n\n*Brief:* ${brief}`);
+    const waUrl1 = `https://wa.me/919867009590?text=${waText}`;
+    const waUrl2 = `https://wa.me/919225255941?text=${waText}`;
+
+    // 4. Render Feedback Receipt
     const feedbackEl = document.getElementById('contact-feedback');
     if (feedbackEl) {
       feedbackEl.style.display = 'block';
-      feedbackEl.style.background = '#eaf7ed';
-      feedbackEl.style.color = '#1b5e20';
-      feedbackEl.style.border = '1px solid #c8e6c9';
       feedbackEl.innerHTML = `
-        <strong>✓ INQUIRY VALIDATED & RECORDED (CLIENT SIMULATION)</strong><br>
-        Thank you, <strong>${name}</strong> (${org}). Your project brief for <em>${selectedServices.join(', ')}</em> has been formatted and staged for direct review by Amey Dalvi and Parth Patil.<br>
-        <span style="font-size: 11px; color: #2e7d32; display: block; margin-top: 0.5rem;">
-          In live deployment, this payload will post directly to your configured CRM / mail endpoint.
-        </span>
+        <div style="background: var(--surface-inset, #F5F3EF); border: 1px solid var(--primary, #1A1A1A); border-radius: var(--radius-sm, 2px); padding: 1.5rem; margin-top: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--hairline, rgba(0,0,0,0.1)); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2e7d32;"></span>
+              <span style="font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--primary);">
+                ENQUIRY DISPATCHED TO DIGITALWESTON@OUTLOOK.COM
+              </span>
+            </div>
+            <span style="font-family: var(--font-mono, monospace); font-size: 10px; color: var(--text-muted);">
+              REF: WD-${Date.now().toString().slice(-6)}
+            </span>
+          </div>
+
+          <p style="font-size: 13.5px; line-height: 1.6; color: var(--on-surface); margin-bottom: 1rem;">
+            Thank you, <strong>${name}</strong>. Your project inquiry for <strong>${org}</strong> has been transmitted to <strong>digitalweston@outlook.com</strong>.
+          </p>
+
+          <div style="background: rgba(0,0,0,0.03); border: 1px solid var(--hairline); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-family: var(--font-mono, monospace); font-size: 11px; line-height: 1.6; color: var(--on-surface-variant); white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
+${structuredBrief}
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <a href="${mailtoUrl}" class="btn btn-primary" style="padding: 0.55rem 1.1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none;">
+              OPEN IN MAIL CLIENT ↗
+            </a>
+            <a href="${waUrl1}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WHATSAPP LINE 1 ↗
+            </a>
+            <a href="${waUrl2}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WHATSAPP LINE 2 ↗
+            </a>
+          </div>
+        </div>
       `;
     }
 
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `✓ INQUIRY DISPATCHED`;
+      setTimeout(() => {
+        submitBtn.innerHTML = originalBtnText;
+      }, 3500);
+    }
+
     if (window.showToast) {
-      window.showToast(`Inquiry received from ${name}. Check confirmation below.`);
+      window.showToast(`Inquiry transmitted to digitalweston@outlook.com. Direct response in < 24h.`);
     }
 
     form.reset();

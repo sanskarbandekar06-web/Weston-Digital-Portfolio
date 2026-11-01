@@ -22,12 +22,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--canvas-base);
+  background-color: #f6ede5;
   color: var(--on-surface);
   line-height: 1.5;
   font-size: 15px;
   overflow-x: hidden;
-  padding-top: 64px;
+  padding-top: 0;
 }
 
 /* Selection Color */

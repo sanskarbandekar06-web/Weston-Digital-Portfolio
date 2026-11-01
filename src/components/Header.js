@@ -47,9 +47,10 @@ export function renderHeader(currentRoute = '#/') {
     <!-- Mobile Drawer (Hamburger Menu) -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <div class="mobile-drawer-header">
-        <a href="#hero" class="brand-logo" onclick="window.scrollToSection('hero', event)">
+        <a href="#hero" class="brand-logo drawer-brand-logo" onclick="window.scrollToHero(event)" aria-label="Weston Digital Homepage & Hero Section" title="Go to Weston Digital Hero Section">
           <span class="brand-icon-mark">W</span>
           <span>WESTON DIGITAL</span>
+          <span class="brand-tagline-badge">STUDIO</span>
         </a>
         <button class="mobile-menu-btn" id="mobile-drawer-close" aria-label="Close mobile menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -57,6 +58,7 @@ export function renderHeader(currentRoute = '#/') {
       </div>
 
       <ul class="mobile-nav-list">
+        <li><a href="#hero" class="mobile-nav-link" onclick="window.scrollToHero(event)"><span>00. HOME // WESTON DIGITAL</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#members" class="mobile-nav-link" onclick="window.scrollToSection('members', event)"><span>01. MEMBERS</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#websites" class="mobile-nav-link" onclick="window.scrollToSection('websites', event)"><span>02. WEBSITES</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#reels" class="mobile-nav-link" onclick="window.scrollToSection('reels', event)"><span>03. REELS</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
@@ -74,6 +76,10 @@ export function renderHeader(currentRoute = '#/') {
 
     <!-- Mobile Bottom App Bar -->
     <nav class="mobile-bottom-bar" aria-label="Mobile Bottom Navigation">
+      <a href="#hero" onclick="window.scrollToHero(event)" class="mobile-bottom-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>HOME</span>
+      </a>
       <a href="#members" onclick="window.scrollToSection('members', event)" class="mobile-bottom-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         <span>MEMBERS</span>
@@ -111,12 +117,39 @@ export function initHeaderEvents() {
     }
   };
 
+  window.scrollToHero = (e) => {
+    if (e) {
+      if (e.preventDefault) e.preventDefault();
+      if (e.stopPropagation) e.stopPropagation();
+    }
+    window.closeMobileDrawer();
+
+    const heroEl = document.getElementById('hero');
+    if (heroEl) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+
+      try {
+        history.replaceState(null, '', '#hero');
+      } catch (_) {}
+    } else {
+      window.location.hash = '#hero';
+    }
+  };
+
   window.scrollToSection = (sectionId, e) => {
     if (e) {
       if (e.preventDefault) e.preventDefault();
       if (e.stopPropagation) e.stopPropagation();
     }
     window.closeMobileDrawer();
+
+    if (sectionId === 'hero') {
+      window.scrollToHero(e);
+      return;
+    }
 
     const targetEl = document.getElementById(sectionId);
     if (targetEl) {

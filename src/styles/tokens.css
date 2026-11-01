@@ -5,7 +5,7 @@
 
 :root {
   /* Brand Canvas & Surface Palette */
-  --canvas-base: #f7f1ea;
+  --canvas-base: #f6ede5;
   --canvas-warm: #fff8f4;
   --surface-low: #fef2e7;
   --surface-card: #ece2d7;
@@ -47,16 +47,17 @@
   --hairline-dark-strong: rgba(236, 226, 215, 0.32);
 
   /* Typography Fonts */
-  --font-display: 'Oswald', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: Impact, 'Anton', 'Oswald', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-label: 'Space Grotesk', monospace, sans-serif;
-  --font-script: 'Playfair Display', Georgia, serif;
-  --font-flourish: 'Instrument Serif', Georgia, serif;
+  --font-script: 'Cormorant Garamond', 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  --font-flourish: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+  --color-flourish: #8c6751;
 
   /* Spacing */
-  --gutter-mobile: 1rem;
-  --gutter-tablet: 1.5rem;
-  --gutter-desktop: 2.5rem;
+  --gutter-mobile: 1.15rem;
+  --gutter-tablet: 1.75rem;
+  --gutter-desktop: 2.25rem;
   --max-content-width: 1440px;
   --max-readable-width: 1200px;
 

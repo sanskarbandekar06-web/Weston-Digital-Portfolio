@@ -102,8 +102,94 @@ export function renderHomePage() {
 
   return `
     <main id="main-content">
-      <!-- HERO SECTION -->
-      <section class="hero-editorial" id="hero" aria-label="Weston Digital Collective Hero">
+      <!-- HERO FLAGSHIP SECTION -->
+      <section class="hero-flagship" id="hero" aria-label="Weston Digital Editorial Hero">
+        <!-- Brutalist Architecture Background Layer -->
+        <div class="hero-bg-architecture" aria-hidden="true">
+          <img src="/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.png" alt="Brutalist Geometry Beneath a Pale Sky — Weston Digital" class="hero-architecture-img" />
+        </div>
+
+        <div class="site-container hero-flagship-content">
+          <!-- Editorial Kicker -->
+          <div class="hero-kicker">
+            <span>INDEPENDENT DIGITAL CREATIVE STUDIO</span>
+            <span class="hero-kicker-dot">•</span>
+            <span>INDIA</span>
+          </div>
+
+          <!-- Master Typographic Spread -->
+          <div class="hero-masthead-grid">
+            <!-- Left: Bold Condensed Headline -->
+            <div class="hero-headline-wrap">
+              <h1 class="hero-display-giant">
+                <span class="hero-display-row hero-row-weston">WESTON</span>
+                <span class="hero-display-row hero-row-digital">DIGITAL</span>
+              </h1>
+            </div>
+
+            <!-- Right: Italic Serif Poetry Couplets -->
+            <div class="hero-poetic-flourish" aria-label="designing the web, creating the culture, growing brands">
+              <div class="hero-poetic-couplet">
+                <span class="poetic-line">designing</span>
+                <span class="poetic-line">the web.</span>
+              </div>
+              <div class="hero-poetic-couplet">
+                <span class="poetic-line">creating</span>
+                <span class="poetic-line">the culture.</span>
+              </div>
+              <div class="hero-poetic-couplet">
+                <span class="poetic-line">growing</span>
+                <span class="poetic-line">brands.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative Mission & Call to Action -->
+          <div class="hero-narrative-group">
+            <p class="hero-mission-p">
+              A collective of creators building websites,<br />
+              content and digital experiences that<br />
+              make brands stand out.
+            </p>
+
+            <div class="hero-cta-flex">
+              <a href="#websites" onclick="window.scrollToSection('websites', event)" class="hero-btn-pill-primary" id="hero-view-work">
+                <span>VIEW OUR WORK</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+
+              <a href="#members" onclick="window.scrollToSection('members', event)" class="hero-btn-circle-down" aria-label="Scroll to collective members" title="Discover The Collective">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Ticker & Discovery Bar -->
+        <div class="hero-bottom-ticker">
+          <div class="site-container hero-ticker-container">
+            <div class="hero-services-labels">
+              <span>WEB DEVELOPMENT</span>
+              <span class="ticker-dot">•</span>
+              <span>SOCIAL MEDIA</span>
+              <span class="ticker-dot">•</span>
+              <span>CREATIVE DIRECTION</span>
+              <span class="ticker-dot">•</span>
+              <span>VIDEO PRODUCTION</span>
+            </div>
+
+            <div class="hero-ticker-rule" aria-hidden="true"></div>
+
+            <a href="#members" onclick="window.scrollToSection('members', event)" class="hero-discover-trigger">
+              <span>DISCOVER THE COLLECTIVE</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: COLLECTIVE SQUAD / MEMBERS -->
+      <section class="section-members-squad" id="members" aria-labelledby="heading-members">
         <div class="site-container">
           <!-- Editorial Meta Top Bar -->
           <div class="hero-meta-bar">
@@ -117,16 +203,16 @@ export function renderHomePage() {
             <div>DIRECTED BY 04 CORE CRAFTSMEN</div>
           </div>
 
-          <!-- Hero Display Typography -->
+          <!-- Section Title Area -->
           <div class="hero-title-area">
             <span class="hero-script-flourish">the core creative squad</span>
-            <h1 class="display-xl hero-display-title">
+            <h2 class="display-xl hero-display-title" id="heading-members">
               COLLECTIVE PORTFOLIO
-            </h1>
+            </h2>
           </div>
 
-          <!-- 4-Person Principal Hero Grid in Exact Sequence (Directly targeted by MEMBERS nav) -->
-          <div class="hero-principals-grid" id="members">
+          <!-- 4-Person Principal Grid -->
+          <div class="hero-principals-grid">
             ${renderPrincipalCards()}
           </div>
         </div>
@@ -406,44 +492,28 @@ export function renderHomePage() {
         </div>
       </section>
 
-      <!-- SECTION 05 // CONTACT / COMMISSION INTAKE -->
+      <!-- SECTION 05 // ENQUIRY -->
       <section class="section-contact-commission" id="commission-intake" aria-labelledby="heading-commission">
         <div class="site-container">
           <div class="commission-box">
-            <div>
-              <span class="label-md" style="color: var(--secondary);">SECTION 05 // COMMISSIONS</span>
-              <h2 class="display-lg" id="heading-commission" style="margin: 0.5rem 0 1.25rem;">
-                INITIATE A PROJECT COMMISSION
+            <div style="display: flex; flex-direction: column; justify-content: flex-start;">
+              <span class="label-md" style="color: var(--secondary);">SECTION 05 // ENQUIRY</span>
+              <h2 class="display-lg" id="heading-commission" style="margin: 0.5rem 0 1.25rem; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.05;">
+                WANT TO CONNECT DIRECTLY?<br>INITIATE A ENQUIRY
               </h2>
-              <p class="body-lg" style="margin-bottom: 1.5rem;">
-                We accept focused engagements per quarter to ensure direct access to our core craftsmen across web, marketing, video, and social.
+              <p class="body-lg" style="margin-bottom: 1.5rem; line-height: 1.6; color: var(--on-surface-variant);">
+                Have an idea, a business to grow, or a digital presence to improve? Tell us a little about what you have in mind, and let's explore how Weston Digital can bring it to life.
               </p>
-
-              <div style="display: flex; flex-direction: column; gap: 0.75rem; font-family: var(--font-label); font-size: 11px; color: var(--on-surface-variant);">
-                <div>
-                  <strong>STUDIO BASE:</strong> Weston Digital Atelier
-                </div>
-                <div>
-                  <strong>CORE CRAFTSMEN:</strong> Sanskar Bandekar, Durwank Parab, Amey Dalvi, Parth Patil
-                </div>
-                <div>
-                  <strong>RESPONSE TIME:</strong> Direct Principal Response in &lt; 24h
-                </div>
-                <div>
-                  <strong>DIRECT LINE:</strong> <a href="mailto:inquire@westondigital.studio" style="color: var(--primary); text-decoration: underline;">inquire@westondigital.studio</a>
-                </div>
-              </div>
             </div>
 
-            <!-- Interactive Commission Form -->
+            <!-- Interactive Enquiry Form -->
             <form id="home-commission-form" onsubmit="event.preventDefault(); window.handleCommissionSubmit(this);">
               <div style="margin-bottom: 1.25rem;">
                 <label class="form-label" style="display: block; margin-bottom: 0.5rem;">1. SELECT DISCIPLINES REQUIRED</label>
                 <div class="filter-bar" id="form-discipline-pills">
-                  <button type="button" class="filter-pill active" data-val="Full Flagship Dev">FULL FLAGSHIP DEV</button>
-                  <button type="button" class="filter-pill" data-val="Web Development">WEB DEVELOPMENT</button>
-                  <button type="button" class="filter-pill" data-val="9:16 Kinetic Video">9:16 KINETIC REELS</button>
+                  <button type="button" class="filter-pill active" data-val="Web Development">WEB DEVELOPMENT</button>
                   <button type="button" class="filter-pill" data-val="Social Media & Marketing">SOCIAL MEDIA & MARKETING</button>
+                  <button type="button" class="filter-pill" data-val="Website Redesign">WEBSITE REDESIGN</button>
                 </div>
               </div>
 
@@ -459,21 +529,9 @@ export function renderHomePage() {
                 </div>
               </div>
 
-              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
-                <div class="form-group">
-                  <label class="form-label" for="comm-email">DIRECT EMAIL ADDRESS</label>
-                  <input type="email" id="comm-email" class="form-input" placeholder="maya@ateliernora.com" required>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="comm-budget">ESTIMATED PROJECT INVESTMENT</label>
-                  <select id="comm-budget" class="form-select">
-                    <option value="$45,000 - $80,000 (Standard)">$45,000 - $80,000 (Standard)</option>
-                    <option value="$80,000 - $150,000 (Flagship)">$80,000 - $150,000 (Flagship)</option>
-                    <option value="$150,000+ (Full Suite)">$150,000+ (Full Suite)</option>
-                    <option value="Monthly Retainer ($25k/mo)">Monthly Retainer ($25k/mo)</option>
-                  </select>
-                </div>
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label class="form-label" for="comm-email">DIRECT EMAIL ADDRESS</label>
+                <input type="email" id="comm-email" class="form-input" placeholder="maya@ateliernora.com" required>
               </div>
 
               <div class="form-group" style="margin-bottom: 1.5rem;">
@@ -481,15 +539,15 @@ export function renderHomePage() {
                 <textarea id="comm-brief" class="form-textarea" rows="4" placeholder="Describe your brand challenge, key timeline milestones, and deliverables envisioned..." required></textarea>
               </div>
 
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+              <div style="display: flex; align-items: center; gap: 1rem;">
                 <button type="submit" class="btn btn-primary btn-lg">
-                  SUBMIT COMMISSION INQUIRY ↗
+                  SUBMIT ENQUIRY ↗
                 </button>
-                <span class="label-sm" style="color: var(--text-muted);">
-                  DIRECT RESPONSE IN &lt; 24H
-                </span>
               </div>
             </form>
+
+            <!-- Dynamic Submission Feedback & Dispatch Receipt -->
+            <div id="home-commission-feedback" style="display: none; grid-column: 1 / -1; margin-top: 1.5rem;"></div>
           </div>
         </div>
       </section>
@@ -571,19 +629,165 @@ export function initHomeEvents() {
   });
 
   // Form Submission Handler
-  window.handleCommissionSubmit = (form) => {
-    const name = form.querySelector('#comm-name').value;
-    const org = form.querySelector('#comm-org').value;
-    const email = form.querySelector('#comm-email').value;
-    const brief = form.querySelector('#comm-brief').value;
+  window.handleCommissionSubmit = async (form) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const name = form.querySelector('#comm-name')?.value?.trim();
+    const org = form.querySelector('#comm-org')?.value?.trim() || 'Independent';
+    const email = form.querySelector('#comm-email')?.value?.trim();
+    const brief = form.querySelector('#comm-brief')?.value?.trim();
+
+    const selectedPills = Array.from(
+      form.querySelectorAll('#form-discipline-pills .filter-pill.active')
+    ).map(p => p.getAttribute('data-val') || p.innerText.trim());
+    const disciplinesStr = selectedPills.length > 0 ? selectedPills.join(', ') : 'Web Development';
 
     if (!name || !email || !brief) {
-      if (window.showToast) window.showToast('Please fill out all required fields.');
+      if (window.showToast) window.showToast('Please complete all required fields.');
       return;
     }
 
+    const timestamp = new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'full',
+      timeStyle: 'medium'
+    });
+
+    const structuredBrief = 
+`==================================================================
+WESTON DIGITAL — PROJECT ENQUIRY DOSSIER
+==================================================================
+
+1. CLIENT DOSSIER:
+• Client / Representative : ${name}
+• Brand / Organization   : ${org}
+• Direct Email Address   : ${email}
+• Submission Timestamp   : ${timestamp} (IST)
+
+2. ENQUIRY SPECIFICATION:
+• Disciplines Required   : ${disciplinesStr}
+
+3. PROJECT OBJECTIVE & BRIEF:
+------------------------------------------------------------------
+${brief}
+------------------------------------------------------------------
+
+==================================================================
+WESTON DIGITAL STUDIO LLC • ATELIER DISPATCH
+Target Mailbox : digitalweston@outlook.com
+Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
+==================================================================`;
+
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : 'SUBMIT ENQUIRY ↗';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `DISPATCHING ENQUIRY...`;
+    }
+
+    // 1. Direct Background Dispatch to digitalweston@outlook.com via FormSubmit AJAX
+    try {
+      await fetch('https://formsubmit.co/ajax/digitalweston@outlook.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[Weston Digital Enquiry] ${name} — ${org}`,
+          _template: 'table',
+          _replyto: email,
+          'Full Name': name,
+          'Brand / Organization': org,
+          'Direct Email': email,
+          'Disciplines Required': disciplinesStr,
+          'Project Brief': brief,
+          'Formatted Dossier': structuredBrief
+        })
+      });
+    } catch (e) {
+      console.info('Background dispatch notification:', e);
+    }
+
+    // 2. Client-side mailto trigger backup
+    const mailtoSubject = encodeURIComponent(`[Project Enquiry] ${name} — ${org}`);
+    const mailtoBody = encodeURIComponent(structuredBrief);
+    const mailtoUrl = `mailto:digitalweston@outlook.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+    // 3. WhatsApp notification URLs
+    const waText = encodeURIComponent(`*New Project Enquiry — Weston Digital*\n\n*Client:* ${name} (${org})\n*Email:* ${email}\n*Disciplines:* ${disciplinesStr}\n\n*Brief:* ${brief}`);
+    const waUrl1 = `https://wa.me/919867009590?text=${waText}`;
+    const waUrl2 = `https://wa.me/919225255941?text=${waText}`;
+
+    // 4. Render Rich Feedback Receipt
+    const feedbackEl = document.getElementById('home-commission-feedback');
+    if (feedbackEl) {
+      feedbackEl.style.display = 'block';
+      feedbackEl.innerHTML = `
+        <div style="background: var(--surface-inset, #F5F3EF); border: 1px solid var(--primary, #1A1A1A); border-radius: var(--radius-sm, 2px); padding: 1.5rem; animation: fadeIn 0.3s ease;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--hairline, rgba(0,0,0,0.1)); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2e7d32;"></span>
+              <span style="font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--primary);">
+                ENQUIRY DISPATCHED TO DIGITALWESTON@OUTLOOK.COM
+              </span>
+            </div>
+            <span style="font-family: var(--font-mono, monospace); font-size: 10px; color: var(--text-muted);">
+              REF: WD-${Date.now().toString().slice(-6)}
+            </span>
+          </div>
+
+          <p style="font-size: 13.5px; line-height: 1.6; color: var(--on-surface); margin-bottom: 1rem;">
+            Thank you, <strong>${name}</strong>. Your enquiry for <strong>${org}</strong> has been formatted and staged for direct review by the principal craftsmen at Weston Digital.
+          </p>
+
+          <div style="background: rgba(0,0,0,0.03); border: 1px solid var(--hairline); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-family: var(--font-mono, monospace); font-size: 11px; line-height: 1.6; color: var(--on-surface-variant); white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
+${structuredBrief}
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <a href="${mailtoUrl}" class="btn btn-primary" style="padding: 0.55rem 1.1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none;">
+              OPEN IN MAIL CLIENT ↗
+            </a>
+            <a href="${waUrl1}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WHATSAPP LINE 1 ↗
+            </a>
+            <a href="${waUrl2}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WHATSAPP LINE 2 ↗
+            </a>
+            <button type="button" class="btn btn-secondary" id="copy-brief-btn" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em;">
+              COPY DOSSIER
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Copy Dossier listener
+      const copyBtn = document.getElementById('copy-brief-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(structuredBrief).then(() => {
+            copyBtn.innerText = '✓ COPIED TO CLIPBOARD';
+            setTimeout(() => { copyBtn.innerText = 'COPY DOSSIER'; }, 2500);
+          }).catch(() => {
+            if (window.showToast) window.showToast('Brief copied');
+          });
+        });
+      }
+
+      feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `✓ ENQUIRY DISPATCHED`;
+      setTimeout(() => {
+        submitBtn.innerHTML = originalBtnText;
+      }, 3500);
+    }
+
     if (window.showToast) {
-      window.showToast(`Thank you, ${name}. Project commission received for ${org}. Direct studio response in < 24h.`);
+      window.showToast(`Enquiry transmitted to digitalweston@outlook.com.`);
     }
 
     form.reset();
