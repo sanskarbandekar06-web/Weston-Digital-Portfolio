@@ -51,9 +51,8 @@ export function renderReelModal() {
               </button>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: 9px; color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.5rem; margin-top: 0.4rem;">
+            <div style="display: flex; align-items: center; font-family: var(--font-label); font-size: 9px; color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.5rem; margin-top: 0.4rem;">
               <span id="reel-modal-contrib">WESTON DIGITAL SQUAD</span>
-              <span id="reel-modal-views">14.2M VIEWS</span>
             </div>
           </div>
         </div>

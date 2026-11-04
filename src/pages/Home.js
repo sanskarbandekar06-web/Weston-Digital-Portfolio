@@ -11,94 +11,40 @@
 
 import { TEAM_MEMBERS } from '../data/team.js';
 import { CLIENTS } from '../data/clients.js';
-import { PROJECTS } from '../data/projects.js';
-import { SPRINT_CADENCE } from '../data/services.js';
+import { PROJECTS, DIGITAL_SYSTEMS_PROJECTS } from '../data/projects.js';
+import { OUR_PROCESS_STAGES, DELIVERY_WAYS, APPROVAL_STATEMENT } from '../data/services.js';
 import { CMS_SCHEMA_DEFINITIONS } from '../data/cmsSchema.js';
 import { LANDING_PAGE_REELS } from '../data/reels.js';
 
+function getWorkflowIcon(iconName) {
+  switch(iconName) {
+    case 'instagram':
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+    case 'laptop':
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>`;
+    case 'calendar':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`;
+    case 'camera':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>`;
+    case 'check':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="16 9 10 15 7 12"></polyline></svg>`;
+    case 'send':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
+    case 'document':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`;
+    case 'palette':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>`;
+    case 'code':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
+    case 'rocket':
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>`;
+    default:
+      return '';
+  }
+}
+
 export function renderHomePage() {
   const featuredAura = PROJECTS.find(p => p.id === 'aura-soundworks') || PROJECTS[0];
-
-  const websitesList = [
-    {
-      id: 'aura-soundworks-web',
-      title: 'Aura Spatial Soundworks Flagship',
-      client: 'AURA SYSTEMS CPH',
-      category: 'Headless E-Commerce & 3D WebGL',
-      domain: 'aurasoundworks.studio',
-      url: '#/case-study/aura-soundworks',
-      image: '/assets/projects/aura_speaker.jpg',
-      description: 'Next.js 15 flagship e-commerce platform integrating real-time 3D WebGL acoustic simulations, custom audio equalizers, and sub-second headless checkout.',
-      techStack: ['Next.js 15', 'Three.js / WebGL', 'Shopify Storefront API', 'Tailwind'],
-      metrics: '0.42s WebGL Latency • +312% Growth',
-      builtScope: 'Full Web Architecture & 3D Audio Visualizer'
-    },
-    {
-      id: 'nera-objects-web',
-      title: 'Nera Objects Tactile Atelier',
-      client: 'NERA OBJECTS MILANO',
-      category: 'High-Fashion Ceramic Archive',
-      domain: 'nera-objects.milano',
-      url: '#/case-study/nera-ceramics',
-      image: '/assets/projects/nera_ceramic.jpg',
-      description: 'Architectural ceramic catalog designed with smooth-momentum pan-and-zoom galleries, tactile typography, and multi-currency global shipping.',
-      techStack: ['Next.js App Router', 'Framer Motion', 'Sanity CMS', 'Stripe'],
-      metrics: '100/100 Lighthouse • 60 FPS Canvas',
-      builtScope: 'Frontend Architecture & Tactile Interactions'
-    },
-    {
-      id: 'rhode-skin-web',
-      title: 'Rhode Skin High-Velocity Drop Engine',
-      client: 'RHODE SKIN',
-      category: 'Flash-Drop E-Commerce Platform',
-      domain: 'rhodeskin.com',
-      url: 'https://rhodeskin.com',
-      image: '/assets/projects/peptide_glaze.jpg',
-      description: 'High-concurrency flash drop storefront engineered to process 120,000 simultaneous checkouts during viral peptide drops without queue bottlenecks.',
-      techStack: ['Next.js 15', 'Cloudflare Edge', 'Redis Cache', 'Shopify Plus'],
-      metrics: '120k Concurrent Users • 90ms Edge Response',
-      builtScope: 'Drop Infrastructure & Checkout Optimization'
-    },
-    {
-      id: 'velo-urban-web',
-      title: 'Velo Urban Commuter Engine',
-      client: 'VELO URBAN MOBILITY',
-      category: 'Interactive 3D Configurator',
-      domain: 'velomoto.design',
-      url: '#/case-study/velo-urban-mobility',
-      image: '/assets/projects/velo_urban.jpg',
-      description: 'Interactive real-time commuter customizer with monospaced engineering specifications, carbon calculation telemetry, and direct bespoke ordering.',
-      techStack: ['Three.js', 'React', 'TypeScript', 'Tailwind'],
-      metrics: '+142% Conversion • 4.8M Impressions',
-      builtScope: 'Web Engineering & 3D Customizer'
-    },
-    {
-      id: 'maison-chroma-web',
-      title: 'Maison Chroma Runway & Atelier',
-      client: 'MAISON CHROMA PARIS',
-      category: 'Digital Runway & Ready-to-Wear',
-      domain: 'maisonchroma.paris',
-      url: 'https://maisonchroma.paris',
-      image: '/assets/reels/chroma_ss25.jpg',
-      description: 'High-fashion digital runway lookbook featuring synchronized HLS video streaming, fluid editorial transitions, and instant pre-order collection access.',
-      techStack: ['Next.js', 'GSAP ScrollTrigger', 'HLS Video', 'Shopify'],
-      metrics: '14.2M Video Impressions • 3.8m Session Immersion',
-      builtScope: 'Full Digital Runway Storefront'
-    },
-    {
-      id: 'issey-monograph-web',
-      title: 'Atelier Monograph Editorial Archive',
-      client: 'ISSEY MIYAKE ARCHIVE',
-      category: 'Editorial Monospace Journal',
-      domain: 'ateliermonograph.press',
-      url: 'https://ateliermonograph.press',
-      image: '/assets/projects/manifesto_journal.jpg',
-      description: 'Monospaced typographical publication with dynamic font scaling, reader dark mode, and ultra-fast static generation for archival retrospectives.',
-      techStack: ['Next.js App Router', 'CSS Grid Systems', 'Sanity Atelier'],
-      metrics: '82% Read Completion • 0.3s Page Switch',
-      builtScope: 'Digital Journal Architecture'
-    }
-  ];
 
   return `
     <main id="main-content">
@@ -218,87 +164,26 @@ export function renderHomePage() {
         </div>
       </section>
 
-      <!-- SECTION 01 // WEBSITES -->
+      <!-- SECTION 01 // WEBSITES & DIGITAL SYSTEMS -->
       <section class="section-works-archive" id="websites" aria-labelledby="heading-websites" style="padding-top: 5rem; padding-bottom: 5rem; border-top: 1px solid var(--hairline);">
         <div class="site-container">
-          <div class="works-header-row" style="margin-bottom: 2.5rem;">
-            <div>
-              <span class="label-md" style="color: var(--secondary);">SECTION 01 // DIGITAL ARCHITECTURE & PLATFORMS</span>
-              <h2 class="display-lg" id="heading-websites">WEBSITES WE BUILD</h2>
-              <p class="body-sm" style="color: var(--text-muted); margin-top: 0.35rem; max-width: 600px;">
-                Every website is engineered for speed, immersion, and conversion. Click on any dedicated website preview to launch the live platform experience in another tab.
+          <div class="works-header-row works-systems-header" style="margin-bottom: 2.5rem;">
+            <div class="works-systems-title-wrap">
+              <span class="label-md" style="color: var(--secondary);">SECTION 01 // DIGITAL ARCHITECTURE & SYSTEMS</span>
+              <h2 class="display-lg section-systems-heading" id="heading-websites">WEBSITES & DIGITAL SYSTEMS</h2>
+              <p class="body-sm" style="color: var(--text-muted); margin-top: 0.35rem; max-width: 680px;">
+                From high-performance websites to purpose-built business software, we design and develop digital experiences that help businesses operate, connect and grow.
               </p>
             </div>
 
-            <div style="font-family: var(--font-label); font-size: 11px; color: var(--secondary); display: flex; align-items: center; gap: 0.5rem;">
-              <span>● CLICK PREVIEW PICTURE TO OPEN WEBSITE IN NEW TAB ↗</span>
+            <div class="works-systems-instruction">
+              <span>● EXPLORE OUR DIGITAL PROJECTS — CLICK ANY PROJECT TO DISCOVER MORE ↗</span>
             </div>
           </div>
 
-          <!-- Websites Grid (Featured 4 Websites) with Sleek Browser Mockup Chrome -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-            ${websitesList.slice(0, 4).map(site => `
-              <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="website-browser-frame picture-hyperlink-wrap" title="Launch ${site.title} in a new tab">
-                <!-- Browser Top Header Bar -->
-                <div class="browser-header-bar">
-                  <div class="browser-dot red"></div>
-                  <div class="browser-dot yellow"></div>
-                  <div class="browser-dot green"></div>
-                  <div class="browser-url-pill">
-                    https://${site.domain} ↗
-                  </div>
-                  <span style="font-family: var(--font-label); font-size: 9px; color: var(--text-muted); margin-left: auto;">
-                    SECURE SSL
-                  </span>
-                </div>
-
-                <!-- Dedicated Picture Hyperlink Wrap -->
-                <div class="picture-hyperlink-wrap" style="aspect-ratio: 16 / 10;">
-                  <img src="${site.image}" alt="${site.title} live interface preview" class="picture-hyperlink-img" loading="lazy">
-                  <div class="picture-hover-tag">
-                    <span class="picture-hover-btn">VISIT LIVE WEBSITE ↗</span>
-                  </div>
-                  <span class="badge-chip badge-chip-dark" style="position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;">
-                    ${site.category}
-                  </span>
-                </div>
-
-                <!-- Website Details & Scope -->
-                <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                    <span class="label-sm" style="color: var(--secondary); font-size: 10px;">${site.client}</span>
-                    <span class="badge-chip badge-chip-accent" style="font-size: 9px;">LIVE SYSTEM</span>
-                  </div>
-
-                  <h3 class="headline-sm" style="margin-bottom: 0.5rem; font-size: 19px;">
-                    ${site.title} ↗
-                  </h3>
-
-                  <p class="body-sm" style="line-height: 1.5; margin-bottom: 1rem; color: var(--on-surface-variant); font-size: 13px;">
-                    ${site.description}
-                  </p>
-
-                  <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem;">
-                    ${site.techStack.map(t => `<span class="badge-chip">${t}</span>`).join('')}
-                  </div>
-
-                  <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--hairline-subtle); display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-family: var(--font-label); font-size: 10px; color: var(--text-muted);">${site.metrics}</span>
-                    <span class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 10px;">
-                      LAUNCH ↗
-                    </span>
-                  </div>
-                </div>
-              </a>
-            `).join('')}
-          </div>
-
-          <!-- View More Websites Redirect Button -->
-          <div style="text-align: center; margin-top: 2rem;">
-            <a href="#/websites-vault" class="btn btn-secondary btn-lg" style="display: inline-flex; align-items: center; gap: 0.75rem;">
-              <span>VIEW MORE WEBSITES (ALL WEBSITES WE BUILD)</span>
-              <span>↗</span>
-            </a>
+          <!-- Unified Projects Grid (Websites & Desktop Software) -->
+          <div class="digital-systems-grid">
+            ${renderProjectCards()}
           </div>
         </div>
       </section>
@@ -355,9 +240,8 @@ export function renderHomePage() {
                 <div class="phone-content" style="z-index: 6;">
                   <span class="label-sm" style="color: var(--accent-mauve);">${reel.client}</span>
                   <h4 class="headline-sm" style="color: #ffffff; font-size: 16px; margin: 0.2rem 0;">${reel.title}</h4>
-                  <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: 9px; color: rgba(255,255,255,0.7); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.4rem; margin-top: 0.4rem;">
+                  <div style="display: flex; align-items: center; font-family: var(--font-label); font-size: 9px; color: rgba(255,255,255,0.7); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.4rem; margin-top: 0.4rem;">
                     <span>CLICK TO ENLARGE WITH SOUND</span>
-                    <span>${reel.views} ↗</span>
                   </div>
                 </div>
               </div>
@@ -386,108 +270,149 @@ export function renderHomePage() {
       <!-- SECTION 03 // CLIENTS -->
       <section class="section-works-archive" id="clients" aria-labelledby="heading-clients" style="padding-top: 5rem; padding-bottom: 5rem; border-top: 1px solid var(--hairline);">
         <div class="site-container">
-          <div class="works-header-row" style="margin-bottom: 2.5rem;">
+          <div class="works-header-row" style="margin-bottom: 2rem;">
             <div>
-              <span class="label-md" style="color: var(--secondary);">SECTION 03 // CLIENT PARTNERSHIPS</span>
-              <h2 class="display-lg" id="heading-clients">OUR CLIENTS & BRANDS WE SERVE</h2>
-              <p class="body-sm" style="color: var(--text-muted); margin-top: 0.35rem; max-width: 600px;">
-                Click any client picture to open their complete portfolio dossier in another tab, detailing what we did for them and what we are handling through interactive picture hyperlinks.
+              <span class="label-md" style="color: var(--secondary); letter-spacing: 0.12em;">SECTION 03 // CLIENTS</span>
+              <h2 class="display-lg" id="heading-clients" style="margin: 0.4rem 0 0.35rem;">
+                BRANDS WE WORK WITH.
+              </h2>
+              <span class="script-flourish" style="font-size: clamp(20px, 2.2vw, 26px); color: var(--accent-mauve); display: block; margin-bottom: 0.6rem; font-style: italic;">
+                Building their digital presence.
+              </span>
+              <p class="body-sm" style="color: var(--text-muted); max-width: 640px; line-height: 1.6; margin: 0;">
+                From managing social media platforms to developing digital experiences, we partner with brands to strengthen their online presence and grow their businesses.
               </p>
             </div>
-
-            <div style="font-family: var(--font-label); font-size: 11px; color: var(--secondary); display: flex; align-items: center; gap: 0.5rem;">
-              <span>● CLICK PICTURE TO OPEN DOSSIER IN NEW TAB ↗</span>
-            </div>
           </div>
 
-          <!-- Clients Roster Grid (Featured 4 Clients) -->
-          <div class="client-roster-grid">
-            ${CLIENTS.slice(0, 4).map(client => `
-              <a href="#/client/${client.slug}" class="client-card" title="Open ${client.name} dossier">
-                <!-- Dedicated Picture Hyperlink Wrap -->
-                <div class="picture-hyperlink-wrap" style="aspect-ratio: 16 / 10;">
-                  <img src="${client.heroImage}" alt="${client.name} partnership visual" class="picture-hyperlink-img" loading="lazy">
-                  <div class="picture-hover-tag">
-                    <span class="picture-hover-btn">OPEN DOSSIER ↗</span>
-                  </div>
-                  <span class="badge-chip badge-chip-dark" style="position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;">
-                    ${client.brandTag}
-                  </span>
-                </div>
-
-                <!-- Client Content Details -->
-                <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                    <span class="label-sm" style="color: var(--secondary);">${client.location}</span>
-                    <span class="label-sm" style="color: var(--text-muted);">${client.metrics[0].val} Growth</span>
-                  </div>
-
-                  <h3 class="headline-sm" style="margin-bottom: 0.35rem; font-size: 19px;">
-                    ${client.name} ↗
-                  </h3>
-
-                  <p class="body-sm" style="color: var(--text-muted); font-size: 12px; line-height: 1.5; margin-bottom: 1rem;">
-                    ${client.industry}
-                  </p>
-
-                  <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--hairline-subtle);">
-                    <span class="label-sm" style="color: var(--text-muted); display: block; margin-bottom: 0.35rem; font-size: 10px;">WHAT WE HANDLE:</span>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.25rem; font-size: 12px; color: var(--primary);">
-                      <li style="display: flex; align-items: center; gap: 0.4rem;">
-                        <span style="color: var(--secondary); font-size: 10px;">▸</span>
-                        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${client.handlingScope[0].split(' (')[0]}</span>
-                      </li>
-                      <li style="display: flex; align-items: center; gap: 0.4rem;">
-                        <span style="color: var(--secondary); font-size: 10px;">▸</span>
-                        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${client.handlingScope[1].split(' (')[0]}</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: 11px; color: var(--primary); font-weight: 700;">
-                    <span>VIEW WORKS & HANDLING</span>
-                    <span>↗</span>
-                  </div>
-                </div>
-              </a>
-            `).join('')}
-          </div>
-
-          <!-- View More Clients Redirect Button -->
-          <div style="text-align: center; margin-top: 3rem;">
-            <a href="#/clients-vault" class="btn btn-secondary btn-lg" style="display: inline-flex; align-items: center; gap: 0.75rem;">
-              <span>VIEW MORE CLIENTS (EXPLORE ALL ${CLIENTS.length} BRANDS)</span>
-              <span>↗</span>
-            </a>
+          <!-- Clients Network Grid -->
+          <div class="client-network-grid ${CLIENTS.length === 1 ? 'has-single-client' : ''}">
+            ${renderClientCards()}
           </div>
         </div>
       </section>
 
-      <!-- SECTION 04 // WORKFLOW & CADENCE -->
+      <!-- SECTION 04 // OUR PROCESS (FROM BRIEF TO DELIVERY) -->
       <section class="section-services-cadence" id="services-workflow" aria-labelledby="heading-cadence">
         <div class="site-container">
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
-            <div>
-              <span class="label-md" style="color: var(--secondary);">SECTION 04 // RIGOROUS PRODUCTION</span>
-              <h2 class="display-lg" id="heading-cadence">CREATIVE WORKFLOW & DELIVERY CADENCE</h2>
+          <!-- Section Header matching reference image -->
+          <div class="process-section-header">
+            <span class="label-md process-section-label">SECTION 04 // OUR PROCESS</span>
+            <div class="process-headline-row">
+              <h2 class="display-lg process-main-title" id="heading-cadence">FROM BRIEF TO DELIVERY.</h2>
+              <span class="process-header-divider" aria-hidden="true"></span>
+              <span class="process-header-flourish">A considered process. A collaborative partnership.</span>
             </div>
-            <span class="label-sm" style="color: var(--text-muted);">TYPICAL SPRINT CYCLE TIME: 8 TO 12 WEEKS</span>
+            <p class="body-sm process-header-desc">
+              Every engagement begins with understanding your business, planning the right approach and keeping you involved at every important stage.
+            </p>
           </div>
 
-          <div class="cadence-steps-grid">
-            ${SPRINT_CADENCE.map(step => `
-              <div class="cadence-step-card">
-                <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                  <span class="step-num">${step.phase.replace('PHASE ', '')}</span>
-                  <span class="badge-chip">${step.weeks}</span>
+          <!-- Four Main Workflow Stage Cards -->
+          <div class="process-cards-grid">
+            ${OUR_PROCESS_STAGES.map(stage => `
+              <div class="process-stage-card" data-stage="${stage.number}">
+                <div class="process-stage-top">
+                  <span class="process-stage-num">${stage.number}</span>
+                  <span class="process-stage-badge">${stage.badge}</span>
                 </div>
-                <h3 class="headline-sm">${step.title}</h3>
-                <p class="body-sm">${step.description}</p>
-                <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--hairline-subtle); font-family: var(--font-label); font-size: 10px; color: var(--secondary); font-weight: 600;">
-                  ${step.milestone}
+                <h3 class="process-stage-title">${stage.title}</h3>
+                <p class="process-stage-desc">${stage.description}</p>
+                
+                <ul class="process-stage-activities">
+                  ${stage.activities.map(act => `
+                    <li>
+                      <span class="process-activity-check" aria-hidden="true">✓</span>
+                      <span>${act}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+
+                <div class="process-milestone-box">
+                  <svg class="process-milestone-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                  </svg>
+                  <span class="process-milestone-text"><strong>MILESTONE:</strong> ${stage.milestone}</span>
                 </div>
               </div>
             `).join('')}
+          </div>
+
+          <!-- Two Ways We Deliver -->
+          <div class="process-delivery-ways">
+            <div class="delivery-ways-header">
+              <h3 class="delivery-ways-title">TWO WAYS WE DELIVER.</h3>
+              <span class="process-header-divider" aria-hidden="true"></span>
+              <span class="delivery-ways-flourish">Different needs, the same disciplined approach.</span>
+            </div>
+
+            <div class="delivery-ways-list">
+              ${DELIVERY_WAYS.map(way => `
+                <div class="delivery-way-card" id="delivery-${way.id}">
+                  <div class="delivery-way-main">
+                    <div class="delivery-way-identity">
+                      <div class="delivery-way-icon" aria-hidden="true">
+                        ${getWorkflowIcon(way.icon)}
+                      </div>
+                      <div class="delivery-way-info">
+                        <h4 class="delivery-way-name">${way.title}</h4>
+                        <p class="delivery-way-desc">${way.description}</p>
+                      </div>
+                    </div>
+
+                    <div class="delivery-way-badge-wrap">
+                      <span class="delivery-way-badge">${way.badge}</span>
+                    </div>
+
+                    <div class="delivery-way-pipeline">
+                      ${way.pipeline.map((step, sIdx) => `
+                        <div class="pipeline-step-chip">
+                          <span class="pipeline-step-icon" aria-hidden="true">${getWorkflowIcon(step.icon)}</span>
+                          <span class="pipeline-step-label">${step.label}</span>
+                        </div>
+                        ${sIdx < way.pipeline.length - 1 ? `<span class="pipeline-step-arrow" aria-hidden="true">→</span>` : ''}
+                      `).join('')}
+                    </div>
+
+                    <button type="button" class="delivery-protocol-toggle" onclick="window.toggleWorkflowProtocol('${way.id}')" aria-expanded="false" id="toggle-${way.id}" title="View detailed operational protocol">
+                      <span class="toggle-text">OPERATIONAL PROTOCOL</span>
+                      <svg class="toggle-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                  </div>
+
+                  <!-- Expandable Operational Protocol Drawer -->
+                  <div class="delivery-protocol-drawer" id="protocol-${way.id}">
+                    <div class="protocol-drawer-inner">
+                      <div class="protocol-drawer-header">
+                        <span class="protocol-header-title">EXECUTION PROTOCOL & WORKING TERMS</span>
+                        <span class="protocol-header-count">${way.operationalDetails.length} OPERATIONAL CHECKS</span>
+                      </div>
+                      <div class="protocol-items-grid">
+                        ${way.operationalDetails.map((detail, dIdx) => `
+                          <div class="protocol-item">
+                            <span class="protocol-item-num">0${dIdx + 1}</span>
+                            <p class="protocol-item-text">${detail}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Bottom Approval Statement -->
+          <div class="workflow-approval-container">
+            <div class="workflow-approval-line" aria-hidden="true"></div>
+            <div class="workflow-approval-pill">
+              <svg class="approval-pill-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="16 9 10 15 7 12"></polyline>
+              </svg>
+              <span class="approval-pill-text">${APPROVAL_STATEMENT}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -566,6 +491,171 @@ export function renderHomePage() {
   `;
 }
 
+function renderProjectCards() {
+  return DIGITAL_SYSTEMS_PROJECTS.map(project => {
+    const isWebsite = project.type === 'website';
+    const photos = project.photos || [];
+
+    if (isWebsite) {
+      return `
+        <article class="website-browser-frame picture-hyperlink-wrap" data-project-id="${project.id}" role="button" tabindex="0" onclick='if(!event.target.closest(".project-carousel-dot")) window.openProjectDossier("${project.id}")' onkeydown='if(event.key==="Enter"||event.key===" "){event.preventDefault();window.openProjectDossier("${project.id}");}' title="Click to inspect ${project.name} project dossier">
+          <!-- Browser Top Header Bar -->
+          <div class="browser-header-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url-pill">
+              https://${project.domain} ↗
+            </div>
+            <span style="font-family: var(--font-label); font-size: 9px; color: var(--text-muted); margin-left: auto;">
+              SECURE SSL
+            </span>
+          </div>
+
+          <!-- Dedicated Picture Hyperlink Slideshow Wrap -->
+          <div class="project-carousel-wrap" data-carousel-id="${project.id}">
+            <div class="project-carousel-slides">
+              ${photos.map((photo, idx) => `
+                <img src="${photo}" alt="${project.name} preview screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager">
+              `).join('')}
+            </div>
+
+            <div class="picture-hover-tag">
+              <button type="button" class="picture-hover-btn picture-hover-btn-details" data-open-dossier="${project.id}" onclick="event.stopPropagation(); window.openProjectDossier('${project.id}');" title="Open ${project.name} detailed dossier modal">
+                <span>DETAILS</span>
+                <span>↗</span>
+              </button>
+              <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="picture-hover-btn picture-hover-btn-live" onclick="event.stopPropagation();" title="Visit ${project.name} live website directly">
+                <span>LIVE WEBSITE</span>
+                <span>↗</span>
+              </a>
+            </div>
+
+            <span class="badge-chip badge-chip-dark" style="position: absolute; top: 0.75rem; right: 0.75rem; z-index: 3;">
+              ${project.category}
+            </span>
+
+            ${photos.length > 1 ? `
+              <div class="project-carousel-dots" aria-hidden="true">
+                ${photos.map((_, idx) => `
+                  <span class="project-carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}"></span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Website Details & Scope -->
+          <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <span class="label-sm" style="color: var(--secondary); font-size: 10px;">${project.subcategory || 'WEBSITE DEVELOPMENT'}</span>
+              <span class="badge-chip badge-chip-accent" style="font-size: 9px;">${project.statusBadge || 'LIVE SYSTEM'}</span>
+            </div>
+
+            <h3 class="headline-sm" style="margin-bottom: 0.5rem; font-size: 19px; display: flex; justify-content: space-between; align-items: center;">
+              <span>${project.name}</span>
+              <span style="font-size: 16px; color: var(--secondary);">↗</span>
+            </h3>
+
+            <p class="body-sm" style="line-height: 1.5; margin-bottom: 1rem; color: var(--on-surface-variant); font-size: 13px;">
+              ${project.description}
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem;">
+              ${(project.techStack || []).map(t => `<span class="badge-chip">${t}</span>`).join('')}
+            </div>
+
+            <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--hairline-subtle); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span style="font-family: var(--font-label); font-size: 10px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${project.metrics || 'Live Platform'}</span>
+              <div style="display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0;">
+                <button type="button" class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.65rem; font-size: 10px;" data-open-dossier="${project.id}" onclick="event.stopPropagation(); window.openProjectDossier('${project.id}');" title="Open details modal">
+                  DETAILS ↗
+                </button>
+                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.65rem; font-size: 10px; text-decoration: none;" onclick="event.stopPropagation();" title="Visit live website directly">
+                  LIVE ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    } else {
+      // Desktop Software Card
+      return `
+        <div class="desktop-app-frame picture-hyperlink-wrap" data-project-id="${project.id}" role="button" tabindex="0" onclick='if(!event.target.closest(".project-carousel-dot")) window.openProjectDossier("${project.id}")' onkeydown='if(event.key==="Enter"||event.key===" "){event.preventDefault();window.openProjectDossier("${project.id}");}' title="Click to inspect ${project.name} project dossier">
+          <!-- Desktop Application Title Bar (Windows Style) -->
+          <div class="desktop-app-header-bar">
+            <div class="desktop-app-title-group">
+              <span class="desktop-app-icon">❖</span>
+              <span class="desktop-app-title">${project.name}</span>
+            </div>
+            <div class="desktop-window-controls" aria-hidden="true">
+              <span class="desktop-win-ctrl" title="Minimize">🗕</span>
+              <span class="desktop-win-ctrl" title="Maximize">🗖</span>
+              <span class="desktop-win-ctrl close" title="Close">✕</span>
+            </div>
+          </div>
+
+          <!-- Dedicated Picture Slideshow Wrap -->
+          <div class="project-carousel-wrap" data-carousel-id="${project.id}">
+            <div class="project-carousel-slides">
+              ${photos.map((photo, idx) => `
+                <img src="${photo}" alt="${project.name} interface screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager">
+              `).join('')}
+            </div>
+
+            <div class="picture-hover-tag">
+              <button type="button" class="picture-hover-btn picture-hover-btn-details" data-open-dossier="${project.id}" onclick="event.stopPropagation(); window.openProjectDossier('${project.id}');" title="Open ${project.name} detailed dossier modal">
+                <span>VIEW DETAILS</span>
+                <span>↗</span>
+              </button>
+            </div>
+
+            <span class="badge-chip badge-chip-dark" style="position: absolute; top: 0.75rem; right: 0.75rem; z-index: 3;">
+              ${project.badge || 'DESKTOP SOFTWARE / BUSINESS AUTOMATION'}
+            </span>
+
+            ${photos.length > 1 ? `
+              <div class="project-carousel-dots" aria-hidden="true">
+                ${photos.map((_, idx) => `
+                  <span class="project-carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}"></span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Software Details & Scope -->
+          <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <span class="label-sm" style="color: var(--secondary); font-size: 10px;">${project.subcategory || 'BUSINESS AUTOMATION'}</span>
+              <span class="badge-chip badge-chip-accent" style="font-size: 9px;">${project.statusBadge || 'DESKTOP .EXE'}</span>
+            </div>
+
+            <h3 class="headline-sm" style="margin-bottom: 0.5rem; font-size: 19px; display: flex; justify-content: space-between; align-items: center;">
+              <span>${project.name}</span>
+              <span style="font-size: 16px; color: var(--secondary);">↗</span>
+            </h3>
+
+            <p class="body-sm" style="line-height: 1.5; margin-bottom: 1rem; color: var(--on-surface-variant); font-size: 13px;">
+              ${project.description}
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem;">
+              ${(project.capabilities || []).slice(0, 4).map(c => `<span class="badge-chip">${c}</span>`).join('')}
+            </div>
+
+            <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--hairline-subtle); display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family: var(--font-label); font-size: 10px; color: var(--text-muted);">${project.metrics || 'Desktop Workstation'}</span>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 10px;" data-open-dossier="${project.id}">
+                ${project.ctaLabel || 'VIEW PROJECT ↗'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }).join('');
+}
+
 function renderPrincipalCards() {
   return TEAM_MEMBERS.map(m => `
     <article class="principal-hero-card" data-member="${m.id}" onclick='window.openMemberModal("${m.id}")' onkeydown='if(event.key==="Enter"||event.key===" "){event.preventDefault();window.openMemberModal("${m.id}");}' style="cursor: pointer;" role="button" tabindex="0" aria-label="Open ${m.name}'s profile dossier" title="Click to open ${m.name}'s profile">
@@ -592,7 +682,261 @@ function renderPrincipalCards() {
   `).join('');
 }
 
+function renderClientPlatformButtons(client) {
+  const buttons = [];
+
+  if (client.instagramUrl || client.instagram?.url) {
+    const url = client.instagramUrl || client.instagram.url;
+    buttons.push(`
+      <a href="${url}" target="_blank" rel="noopener noreferrer" class="client-platform-btn client-platform-btn-primary" onclick="event.stopPropagation();" aria-label="Visit ${client.name} on Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>INSTAGRAM ↗</span>
+      </a>
+    `);
+  }
+
+  if (client.facebookUrl || client.facebook?.url) {
+    const url = client.facebookUrl || client.facebook.url;
+    buttons.push(`
+      <a href="${url}" target="_blank" rel="noopener noreferrer" class="client-platform-btn client-platform-btn-secondary" onclick="event.stopPropagation();" aria-label="Visit ${client.name} on Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>FACEBOOK ↗</span>
+      </a>
+    `);
+  }
+
+  if (client.websiteUrl || client.liveWebsite?.url) {
+    const url = client.websiteUrl || client.liveWebsite.url;
+    buttons.push(`
+      <a href="${url}" target="_blank" rel="noopener noreferrer" class="client-platform-btn client-platform-btn-secondary" onclick="event.stopPropagation();" aria-label="Visit ${client.name} Website">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span>WEBSITE ↗</span>
+      </a>
+    `);
+  }
+
+  return buttons.join('');
+}
+
+function renderClientCards() {
+  return CLIENTS.map(client => `
+    <article class="client-network-card picture-hyperlink-wrap" data-client="${client.id}" role="button" tabindex="0" onclick='if(!event.target.closest(".client-platform-btn") && !event.target.closest(".client-carousel-dot")) window.openClientModal("${client.id}")' onkeydown='if(event.key==="Enter"||event.key===" "){if(!event.target.closest(".client-platform-btn")){event.preventDefault();window.openClientModal("${client.id}");}}' title="Click to inspect ${client.name} partnership dossier">
+      <!-- Automatic Image Carousel -->
+      <div class="client-carousel-wrap" data-carousel-id="${client.id}">
+        <div class="client-carousel-slides">
+          ${(client.photos && client.photos.length > 0 ? client.photos : [client.heroImage]).map((photo, idx) => `
+            <img src="${photo}" alt="${client.name} photograph ${idx + 1}" class="client-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager">
+          `).join('')}
+        </div>
+        
+        <div class="picture-hover-tag">
+          <button type="button" class="picture-hover-btn picture-hover-btn-details" onclick="event.stopPropagation(); window.openClientModal('${client.id}');" title="Open ${client.name} partnership dossier">
+            <span>VIEW CLIENT DOSSIER</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <!-- Service / Relationship Badge -->
+        <div class="client-carousel-badge">
+          <span class="badge-chip">${client.relationshipBadge || 'DIGITAL PARTNERSHIP'}</span>
+        </div>
+
+        <!-- Carousel Indicators -->
+        ${(client.photos && client.photos.length > 1) ? `
+          <div class="client-carousel-dots" aria-hidden="true">
+            ${client.photos.map((_, idx) => `
+              <span class="client-carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}"></span>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- Card Editorial Content -->
+      <div class="client-card-body">
+        <div class="client-card-meta-row">
+          <div>
+            <span class="client-card-industry">${client.industry}</span>
+            <h3 class="client-card-name">${client.name}</h3>
+          </div>
+          ${client.logo ? `
+            <img src="${client.logo}" alt="${client.name} Logo" class="client-card-logo" loading="lazy">
+          ` : ''}
+        </div>
+
+        <p class="client-card-description">${client.businessDescription || client.tagline}</p>
+
+        <!-- Services Handled -->
+        <div class="client-card-services">
+          <span class="client-services-label">SERVICES HANDLED BY WESTON DIGITAL:</span>
+          <ul class="client-services-list">
+            ${(client.services || client.handlingScope || []).map(service => `
+              <li>
+                <span class="service-bullet">▸</span>
+                <span>${service}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- Platform CTA Buttons -->
+        <div class="client-platform-actions">
+          ${renderClientPlatformButtons(client)}
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+export function initClientCarousels() {
+  const carousels = document.querySelectorAll('.client-carousel-wrap');
+  
+  if (window._clientCarouselIntervals) {
+    window._clientCarouselIntervals.forEach(id => clearInterval(id));
+  }
+  window._clientCarouselIntervals = [];
+
+  carousels.forEach(carousel => {
+    const slides = carousel.querySelectorAll('.client-carousel-slide');
+    const dots = carousel.querySelectorAll('.client-carousel-dot');
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+
+    const showSlide = (nextIndex) => {
+      slides[currentIndex].classList.remove('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.remove('active');
+
+      currentIndex = nextIndex;
+
+      slides[currentIndex].classList.add('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.add('active');
+    };
+
+    const intervalId = setInterval(() => {
+      const nextIndex = (currentIndex + 1) % slides.length;
+      showSlide(nextIndex);
+    }, 2600);
+
+    window._clientCarouselIntervals.push(intervalId);
+
+    dots.forEach((dot, dotIdx) => {
+      dot.style.cursor = 'pointer';
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showSlide(dotIdx);
+      });
+    });
+  });
+
+  // Attach click listener for client cards
+  const clientCards = document.querySelectorAll('.client-network-card');
+  clientCards.forEach(card => {
+    const clientId = card.getAttribute('data-client');
+    const triggerClientModal = (e) => {
+      if (e.target.closest('.client-platform-btn') || e.target.closest('.client-carousel-dot')) return;
+      if (window.openClientModal) {
+        window.openClientModal(clientId);
+      }
+    };
+
+    card.addEventListener('click', triggerClientModal);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.target.closest('.client-platform-btn')) {
+          e.preventDefault();
+          triggerClientModal(e);
+        }
+      }
+    });
+  });
+}
+
+export function initProjectCarousels() {
+  const carousels = document.querySelectorAll('.project-carousel-wrap');
+
+  if (window._projectCarouselIntervals) {
+    window._projectCarouselIntervals.forEach(id => clearInterval(id));
+  }
+  window._projectCarouselIntervals = [];
+
+  carousels.forEach(carousel => {
+    const slides = carousel.querySelectorAll('.project-carousel-slide');
+    const dots = carousel.querySelectorAll('.project-carousel-dot');
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+
+    const showSlide = (nextIndex) => {
+      slides[currentIndex].classList.remove('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.remove('active');
+
+      currentIndex = nextIndex;
+
+      slides[currentIndex].classList.add('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.add('active');
+    };
+
+    const intervalId = setInterval(() => {
+      const nextIndex = (currentIndex + 1) % slides.length;
+      showSlide(nextIndex);
+    }, 2800);
+
+    window._projectCarouselIntervals.push(intervalId);
+
+    dots.forEach((dot, dotIdx) => {
+      dot.style.cursor = 'pointer';
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showSlide(dotIdx);
+      });
+    });
+  });
+
+  // Attach click listener for ALL digital systems cards (Websites & Desktop Software)
+  const projectCards = document.querySelectorAll('.digital-systems-grid [data-project-id]');
+  projectCards.forEach(card => {
+    const projectId = card.getAttribute('data-project-id');
+    const triggerModal = (e) => {
+      if (e.target.closest('.project-carousel-dot')) return;
+      if (window.openProjectDossier) {
+        window.openProjectDossier(projectId);
+      }
+    };
+
+    card.addEventListener('click', triggerModal);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerModal(e);
+      }
+    });
+
+    const openBtns = card.querySelectorAll('[data-open-dossier]');
+    openBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerModal(e);
+      });
+    });
+  });
+}
+
 export function initHomeEvents() {
+  // Initialize Client Carousels
+  initClientCarousels();
+
+  // Initialize Digital Systems Carousels & Dossier
+  initProjectCarousels();
+
   const previewVideos = document.querySelectorAll('#reels .phone-media-video');
 
   previewVideos.forEach(v => {
@@ -638,6 +982,20 @@ export function initHomeEvents() {
       pill.classList.toggle('active');
     });
   });
+
+  // Workflow Operational Protocol Drawer Toggle
+  window.toggleWorkflowProtocol = function(id) {
+    const drawer = document.getElementById(`protocol-${id}`);
+    const btn = document.getElementById(`toggle-${id}`);
+    if (!drawer || !btn) return;
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', !isExpanded);
+    drawer.classList.toggle('is-open', !isExpanded);
+    const toggleText = btn.querySelector('.toggle-text');
+    if (toggleText) {
+      toggleText.textContent = isExpanded ? 'OPERATIONAL PROTOCOL' : 'HIDE PROTOCOL';
+    }
+  };
 
   // Form Submission Handler
   window.handleCommissionSubmit = async (form) => {

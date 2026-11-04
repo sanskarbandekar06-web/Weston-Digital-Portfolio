@@ -33,3 +33,5 @@ Thumbs.db
 drive-download-*
 *.zip
 *.tar.gz
+scratch/
+

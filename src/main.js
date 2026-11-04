@@ -6,9 +6,11 @@ import './styles/main.css';
 import { initRouter } from './router.js';
 import { renderReelModal, initReelModal } from './components/ReelModal.js';
 import { renderMemberModal, initMemberModal } from './components/MemberModal.js';
+import { renderProjectDossierModal, initProjectDossierModal } from './components/ProjectDossierModal.js';
+import { renderClientDossierModal, initClientDossierModal } from './components/ClientDossierModal.js';
 import { initToastSystem } from './components/Toast.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootstrapApp() {
   const app = document.getElementById('app');
   if (!app) return;
 
@@ -19,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     <div id="modal-mount">
       ${renderReelModal()}
       ${renderMemberModal()}
+      ${renderProjectDossierModal()}
+      ${renderClientDossierModal()}
     </div>
     <div id="toast-mount"></div>
   `;
@@ -27,7 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initToastSystem();
   initReelModal();
   initMemberModal();
+  initProjectDossierModal();
+  initClientDossierModal();
 
   // Initialize Routing
   initRouter();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapApp);
+} else {
+  bootstrapApp();
+}

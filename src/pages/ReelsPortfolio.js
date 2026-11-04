@@ -106,9 +106,8 @@ function renderReelsCards(reels) {
         <span class="label-sm" style="color: var(--accent-mauve);">${r.client}</span>
         <h3 class="headline-sm" style="color: #ffffff; font-size: 16px; margin: 0.2rem 0;">${r.title}</h3>
         <p style="font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.3; margin-bottom: 0.5rem;">${r.description}</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: 9px; color: rgba(255,255,255,0.65); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.4rem;">
+        <div style="display: flex; align-items: center; font-family: var(--font-label); font-size: 9px; color: rgba(255,255,255,0.65); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.4rem;">
           <span>DIRECTOR: ${r.director}</span>
-          <span>${r.views} ↗</span>
         </div>
       </div>
     </div>

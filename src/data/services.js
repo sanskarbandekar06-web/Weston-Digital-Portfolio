@@ -159,3 +159,110 @@ export const ENGAGEMENT_TIERS = [
     ctaText: 'INQUIRE FOR TIER C'
   }
 ];
+
+export const APPROVAL_STATEMENT = 'NOTHING GOES LIVE WITHOUT YOUR APPROVAL.';
+
+export const OUR_PROCESS_STAGES = [
+  {
+    number: '01',
+    badge: 'CLIENT ONBOARDING',
+    title: 'DISCOVERY & ALIGNMENT',
+    description: "We begin by understanding the client's business, objectives, expectations and requirements before starting execution.",
+    activities: [
+      'Initial discussions & requirement gathering',
+      'Business goals, scope & deliverables',
+      'Collecting brand assets & references',
+      'Finalising the agreement & documentation'
+    ],
+    milestone: 'AGREEMENT CONFIRMED & PROJECT REQUIREMENTS DOCUMENTED.'
+  },
+  {
+    number: '02',
+    badge: 'STRATEGIC PLANNING',
+    title: 'PLAN & SCHEDULE',
+    description: "We organise the work ahead of execution, aligning the monthly content schedule or website roadmap with the client's priorities.",
+    activities: [
+      'Collecting upcoming events & special dates',
+      'Preparing the monthly content calendar',
+      'Scheduling shoots, reels, posts & stories',
+      'Defining website structure & functionality'
+    ],
+    milestone: 'CONTENT CALENDAR OR PROJECT ROADMAP SHARED WITH THE CLIENT.'
+  },
+  {
+    number: '03',
+    badge: 'CREATIVE EXECUTION',
+    title: 'CREATE, REVIEW & APPROVE',
+    description: 'Our team brings the plan to life through content production, creative development and continuous client collaboration.',
+    activities: [
+      'On-location shoots & content production',
+      'Reel editing, post design & story creation',
+      'Website design, development & implementation',
+      'Sharing deliverables for review & approval'
+    ],
+    milestone: 'CLIENT APPROVAL RECEIVED BEFORE PUBLISHING OR FINAL DELIVERY.'
+  },
+  {
+    number: '04',
+    badge: 'DELIVERY & REVIEW',
+    title: 'PUBLISH, DELIVER & REPORT',
+    description: 'Once approved, we execute the scheduled work, monitor progress and maintain transparent communication throughout.',
+    activities: [
+      'Scheduling & publishing approved content',
+      'Monitoring performance & engagement',
+      'Website launch & final handover',
+      'Monthly activity report & financial reconciliation'
+    ],
+    milestone: 'DELIVERABLES REVIEWED, REPORT SHARED & MONTHLY ACCOUNTS SETTLED.'
+  }
+];
+
+export const DELIVERY_WAYS = [
+  {
+    id: 'social-media',
+    type: 'recurring',
+    badge: 'RECURRING',
+    title: 'SOCIAL MEDIA MANAGEMENT',
+    description: 'A monthly, end-to-end content cycle for consistent brand presence and engagement.',
+    icon: 'instagram',
+    pipeline: [
+      { label: 'PLAN', icon: 'calendar' },
+      { label: 'SHOOT', icon: 'camera' },
+      { label: 'APPROVE', icon: 'check' },
+      { label: 'PUBLISH', icon: 'send' }
+    ],
+    operationalDetails: [
+      'We collect upcoming events, occasions and special dates from clients before planning the month.',
+      'We arrange content shoots before the month begins to capture sufficient footage for scheduled content.',
+      'We prepare and share the monthly content calendar, including reels, posts, stories and planned shoots.',
+      'Any sudden event or additional requirement communicated by the client is planned separately.',
+      'New or additional content is prepared and presented for client approval.',
+      'Only approved content is added to the schedule and published.',
+      'At the end of each month, we prepare a PDF report containing completed activities, deliverables and relevant expenses/budget details.',
+      'The client reviews the report, verifies the work and settles the monthly payment.'
+    ]
+  },
+  {
+    id: 'website-development',
+    type: 'project',
+    badge: 'PROJECT-BASED',
+    title: 'WEBSITE DEVELOPMENT',
+    description: 'A structured, milestone-based process to design, develop and launch your website.',
+    icon: 'laptop',
+    pipeline: [
+      { label: 'BRIEF', icon: 'document' },
+      { label: 'DESIGN', icon: 'palette' },
+      { label: 'BUILD', icon: 'code' },
+      { label: 'LAUNCH', icon: 'rocket' }
+    ],
+    operationalDetails: [
+      "We collect the client's requirements, objectives, references and desired website functionality.",
+      'We document the agreed scope, features and project expectations.',
+      'We plan the website structure and design.',
+      'We develop the website according to the approved requirements.',
+      'We share progress and previews with the client for review.',
+      'We incorporate agreed revisions and obtain final approval.',
+      'We deploy the website and provide the final handover.'
+    ]
+  }
+];

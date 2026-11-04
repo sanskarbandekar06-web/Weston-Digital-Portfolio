@@ -3,6 +3,131 @@
  * Structured records matching the approved Stitch designs and works archive.
  */
 
+/**
+ * WEBSITES & DIGITAL SYSTEMS — APPROVED PRODUCTION PROJECTS
+ * Unified roster of live websites and desktop software systems engineered by Weston Digital.
+ */
+export const DIGITAL_SYSTEMS_PROJECTS = [
+  {
+    id: 'medimesh',
+    name: 'MEDIMESH',
+    title: 'Medimesh Healthcare Unified Platform',
+    type: 'website',
+    category: 'WEBSITE DEVELOPMENT',
+    subcategory: 'Healthcare Platform',
+    badge: 'WEBSITE DEVELOPMENT',
+    statusBadge: 'LIVE SYSTEM',
+    description: 'Healthcare unified platform for India',
+    longDescription: 'A unified digital healthcare platform designed to streamline medical workflows, patient interactions, and healthcare access across India.',
+    url: 'https://medimesh-platform.vercel.app/',
+    domain: 'medimesh-platform.vercel.app',
+    ctaLabel: 'LIVE WEBSITE ↗',
+    photos: [
+      '/assets/projects/Medimesh/Medimesh 1.png',
+      '/assets/projects/Medimesh/Medimesh 2.png',
+      '/assets/projects/Medimesh/Medimesh 3.png',
+      '/assets/projects/Medimesh/Medimesh 4.png'
+    ],
+    techStack: ['Next.js / React', 'Vercel Edge', 'Responsive UI', 'Healthcare UX'],
+    scope: 'Unified Healthcare Web Platform',
+    metrics: 'Unified Health Network • Vercel Deploy'
+  },
+  {
+    id: 'lexcc',
+    name: 'LEXCC',
+    title: 'Lexcc Digital E-Commerce Storefront',
+    type: 'website',
+    category: 'WEBSITE DEVELOPMENT',
+    subcategory: 'E-Commerce Platform',
+    badge: 'WEBSITE DEVELOPMENT',
+    statusBadge: 'LIVE SYSTEM',
+    description: 'Ecomerece website',
+    longDescription: 'A refined digital e-commerce storefront engineered for modern retail, seamless catalog browsing, and an intuitive, customer-centric checkout experience.',
+    url: 'https://www.lexcc.in/',
+    domain: 'lexcc.in',
+    ctaLabel: 'LIVE WEBSITE ↗',
+    photos: [
+      '/assets/projects/Lexcc/Lexcc 1.png',
+      '/assets/projects/Lexcc/Lexcc 2.png',
+      '/assets/projects/Lexcc/Lexcc 3.png',
+      '/assets/projects/Lexcc/Lexcc 4.png'
+    ],
+    techStack: ['E-Commerce Engine', 'Product Catalog', 'Payment Gateway', 'Responsive Design'],
+    scope: 'Full E-Commerce Web Architecture',
+    metrics: 'Active Storefront • Secure Direct Checkout'
+  },
+  {
+    id: 'coldingrod',
+    name: 'COLDINGROD',
+    title: 'Coldingrod Startup Growth & Lead Platform',
+    type: 'website',
+    category: 'WEBSITE DEVELOPMENT',
+    subcategory: 'Lead Management & Startups',
+    badge: 'WEBSITE DEVELOPMENT',
+    statusBadge: 'LIVE SYSTEM',
+    description: 'Unified Platform for startups and small scale businesses to find leads and manage it',
+    longDescription: 'A purpose-built lead discovery and pipeline management application enabling startups and small enterprises to identify high-intent leads and accelerate business acquisition.',
+    url: 'https://coldingrod.vercel.app/login',
+    domain: 'coldingrod.vercel.app',
+    ctaLabel: 'LIVE WEBSITE ↗',
+    photos: [
+      '/assets/projects/Coldingrod/Coldingrod 1.png',
+      '/assets/projects/Coldingrod/Coldingrod 2.png',
+      '/assets/projects/Coldingrod/Coldingrod 3.png',
+      '/assets/projects/Coldingrod/Coldingrod 4.png'
+    ],
+    techStack: ['Lead Management', 'CRM Dashboard', 'Startup Pipeline', 'Vercel Deployment'],
+    scope: 'Lead Discovery & Business Growth Platform',
+    metrics: 'Direct Lead Sourcing • High-Efficiency Pipeline'
+  },
+  {
+    id: 'business-erp',
+    name: 'BUSINESS ERP MANAGEMENT SYSTEM',
+    title: 'Business ERP Management System',
+    type: 'software',
+    category: 'DESKTOP SOFTWARE / BUSINESS AUTOMATION',
+    subcategory: 'Desktop Software / Business Automation',
+    badge: 'DESKTOP SOFTWARE / BUSINESS AUTOMATION',
+    statusBadge: 'DESKTOP .EXE',
+    description: 'A streamlined business management solution designed to simplify daily operations, manage transactions, track customer accounts and maintain financial records through a unified desktop interface.',
+    longDescription: 'A purpose-built business management solution engineered as a standalone Windows desktop software. Designed to replace fragmented paper records and clunky spreadsheets, this solution unifies sales, purchases, payment reconciliation, customer accounts, and real-time ledger accounting into a fast, responsive, and distraction-free interface.',
+    url: null,
+    domain: 'Desktop Application (Windows Executable)',
+    ctaLabel: 'VIEW PROJECT ↗',
+    photos: [
+      '/assets/projects/Business erp Software/Business erp Software 1.png',
+      '/assets/projects/Business erp Software/Business erp Software 2.png',
+      '/assets/projects/Business erp Software/Business erp Software 3.png',
+      '/assets/projects/Business erp Software/Business erp Software 4.png'
+    ],
+    capabilities: [
+      'Sales Management',
+      'Purchase Management',
+      'Quick Payment Recording',
+      'Customer Account Management',
+      'Outstanding & Remaining Balance Tracking',
+      'Transaction History',
+      'Opening Balance Management'
+    ],
+    techStack: [
+      'Windows Executable (.exe)',
+      'Desktop Native Architecture',
+      'High-Speed Local Relational Storage',
+      'Real-Time Balance Ledger',
+      'Offline-First Data Isolation'
+    ],
+    specs: [
+      { label: 'Form Factor', value: 'Windows Desktop Executable (.exe)' },
+      { label: 'Deployment', value: 'Standalone Workstation Installation' },
+      { label: 'Database Architecture', value: 'Local Relational Store (Zero Cloud Lag)' },
+      { label: 'Financial Computation', value: 'Instantaneous Ledger & Balance Reconciliation' }
+    ],
+    scope: 'Desktop Business Operations & Financial Management',
+    metrics: 'Offline-First • Real-Time Ledger Balance',
+    hasProjectDetail: true
+  }
+];
+
 export const PROJECTS = [
   {
     id: 'aura-soundworks',
