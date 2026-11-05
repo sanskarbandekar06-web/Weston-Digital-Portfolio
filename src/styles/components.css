@@ -81,6 +81,17 @@
   font-size: 12px;
 }
 
+@media (max-width: 640px) {
+  .btn-lg {
+    padding: 0.75rem 1.25rem;
+    font-size: 11px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
 /* Badges & Qualification Chips */
 .badge-chip {
   display: inline-flex;
@@ -171,6 +182,29 @@
 }
 
 /* Phone Mockup Frame (9:19.5 aspect ratio for Reels & Social) */
+.reel-top-badges {
+  position: absolute;
+  top: 1.25rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+
+@media (max-width: 480px) {
+  .reel-top-badges {
+    top: 0.85rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+  .reel-top-badges .badge-chip {
+    padding: 0.2rem 0.45rem;
+    font-size: 8px !important;
+  }
+}
+
 .phone-mockup-frame {
   position: relative;
   aspect-ratio: 9 / 16;
@@ -720,21 +754,36 @@
 }
 
 @media (max-width: 768px) {
+  .modal-overlay {
+    padding: 0.75rem 0.5rem;
+  }
   .member-modal-sheet {
-    grid-template-columns: 1fr;
-    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    width: 96vw;
+    max-height: 92vh;
+    overflow: hidden;
   }
   .member-modal-visual {
-    height: 230px;
-    min-height: 230px;
+    height: 190px;
+    min-height: 190px;
+    flex-shrink: 0;
     border-right: none;
     border-bottom: 1px solid var(--hairline);
   }
   .member-modal-content {
-    padding: 1.25rem 1rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.25rem 1.1rem 1.75rem;
   }
   .member-modal-skills-list {
     grid-template-columns: 1fr;
+  }
+  .member-modal-footer-bar {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    padding-bottom: 0.75rem;
   }
 }
 
@@ -2348,6 +2397,15 @@
   margin-bottom: 0.35rem;
 }
 
+@media (max-width: 680px) {
+  .works-systems-instruction,
+  .works-systems-instruction span {
+    white-space: normal !important;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+
 /* ===================================================================
    SECTION 04 // OUR PROCESS — WORKFLOW REDESIGN (FROM BRIEF TO DELIVERY)
    Matches editorial reference image:
@@ -2955,5 +3013,64 @@
   }
   .delivery-way-card {
     padding: 1rem;
+  }
+}
+
+
+/* Dossier Modals Mobile Enhancements */
+@media (max-width: 640px) {
+  .project-dossier-overlay,
+  .client-dossier-overlay {
+    padding: 0.75rem 0.4rem;
+  }
+  .project-dossier-sheet,
+  .client-dossier-sheet {
+    width: 96vw;
+    max-height: 92vh;
+    padding-bottom: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .project-dossier-grid,
+  .client-dossier-grid {
+    padding: 1.25rem 0.85rem;
+    gap: 1.25rem;
+  }
+  .project-dossier-specs-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-dossier-footer,
+  .client-dossier-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding-top: 1rem;
+  }
+  .client-dossier-action-btns {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .client-dossier-action-btns .btn,
+  .project-dossier-footer .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+
+/* Commission Form Responsive Grid */
+.commission-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 680px) {
+  .commission-form-row {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 }

@@ -215,7 +215,7 @@ export function renderHomePage() {
                 <div class="phone-overlay-gradient"></div>
 
                 <!-- Top sound & preview badges -->
-                <div style="position: absolute; top: 1.25rem; left: 0.75rem; right: 0.75rem; display: flex; justify-content: space-between; align-items: center; z-index: 5;">
+                <div class="reel-top-badges">
                   <span class="badge-chip badge-chip-dark" style="font-size: 9px; display: inline-flex; align-items: center; gap: 4px;">
                     <span style="color: #27c93f;">●</span> PREVIEWING
                   </span>
@@ -442,7 +442,7 @@ export function renderHomePage() {
                 </div>
               </div>
 
-              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+              <div class="commission-form-row">
                 <div class="form-group">
                   <label class="form-label" for="comm-name">FULL NAME / REPRESENTATIVE</label>
                   <input type="text" id="comm-name" class="form-input" placeholder="FULL NAME / REPRESENTATIVE" required>
@@ -456,7 +456,7 @@ export function renderHomePage() {
                 </div>
               </div>
 
-              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+              <div class="commission-form-row">
                 <div class="form-group">
                   <label class="form-label" for="comm-phone">CONTACT NUMBER</label>
                   <input type="tel" id="comm-phone" class="form-input" placeholder="CONTACT NUMBER" required>
