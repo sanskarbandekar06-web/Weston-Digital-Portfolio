@@ -23,10 +23,10 @@ export const DIGITAL_SYSTEMS_PROJECTS = [
     domain: 'medimesh-platform.vercel.app',
     ctaLabel: 'LIVE WEBSITE ↗',
     photos: [
-      '/assets/projects/Medimesh/Medimesh 1.png',
-      '/assets/projects/Medimesh/Medimesh 2.png',
-      '/assets/projects/Medimesh/Medimesh 3.png',
-      '/assets/projects/Medimesh/Medimesh 4.png'
+      '/assets/projects/Medimesh/Medimesh 1.webp',
+      '/assets/projects/Medimesh/Medimesh 2.webp',
+      '/assets/projects/Medimesh/Medimesh 3.webp',
+      '/assets/projects/Medimesh/Medimesh 4.webp'
     ],
     techStack: ['Next.js / React', 'Vercel Edge', 'Responsive UI', 'Healthcare UX'],
     scope: 'Unified Healthcare Web Platform',
@@ -47,10 +47,10 @@ export const DIGITAL_SYSTEMS_PROJECTS = [
     domain: 'lexcc.in',
     ctaLabel: 'LIVE WEBSITE ↗',
     photos: [
-      '/assets/projects/Lexcc/Lexcc 1.png',
-      '/assets/projects/Lexcc/Lexcc 2.png',
-      '/assets/projects/Lexcc/Lexcc 3.png',
-      '/assets/projects/Lexcc/Lexcc 4.png'
+      '/assets/projects/Lexcc/Lexcc 1.webp',
+      '/assets/projects/Lexcc/Lexcc 2.webp',
+      '/assets/projects/Lexcc/Lexcc 3.webp',
+      '/assets/projects/Lexcc/Lexcc 4.webp'
     ],
     techStack: ['E-Commerce Engine', 'Product Catalog', 'Payment Gateway', 'Responsive Design'],
     scope: 'Full E-Commerce Web Architecture',
@@ -71,10 +71,10 @@ export const DIGITAL_SYSTEMS_PROJECTS = [
     domain: 'coldingrod.vercel.app',
     ctaLabel: 'LIVE WEBSITE ↗',
     photos: [
-      '/assets/projects/Coldingrod/Coldingrod 1.png',
-      '/assets/projects/Coldingrod/Coldingrod 2.png',
-      '/assets/projects/Coldingrod/Coldingrod 3.png',
-      '/assets/projects/Coldingrod/Coldingrod 4.png'
+      '/assets/projects/Coldingrod/Coldingrod 1.webp',
+      '/assets/projects/Coldingrod/Coldingrod 2.webp',
+      '/assets/projects/Coldingrod/Coldingrod 3.webp',
+      '/assets/projects/Coldingrod/Coldingrod 4.webp'
     ],
     techStack: ['Lead Management', 'CRM Dashboard', 'Startup Pipeline', 'Vercel Deployment'],
     scope: 'Lead Discovery & Business Growth Platform',
@@ -95,10 +95,10 @@ export const DIGITAL_SYSTEMS_PROJECTS = [
     domain: 'Desktop Application (Windows Executable)',
     ctaLabel: 'VIEW PROJECT ↗',
     photos: [
-      '/assets/projects/Business erp Software/Business erp Software 1.png',
-      '/assets/projects/Business erp Software/Business erp Software 2.png',
-      '/assets/projects/Business erp Software/Business erp Software 3.png',
-      '/assets/projects/Business erp Software/Business erp Software 4.png'
+      '/assets/projects/Business erp Software/Business erp Software 1.webp',
+      '/assets/projects/Business erp Software/Business erp Software 2.webp',
+      '/assets/projects/Business erp Software/Business erp Software 3.webp',
+      '/assets/projects/Business erp Software/Business erp Software 4.webp'
     ],
     capabilities: [
       'Sales Management',

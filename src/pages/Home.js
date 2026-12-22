@@ -52,7 +52,7 @@ export function renderHomePage() {
       <section class="hero-flagship" id="hero" aria-label="Weston Digital Editorial Hero">
         <!-- Brutalist Architecture Background Layer -->
         <div class="hero-bg-architecture" aria-hidden="true">
-          <img src="/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.png" alt="Brutalist Geometry Beneath a Pale Sky — Weston Digital" class="hero-architecture-img" fetchpriority="high" decoding="sync" />
+          <img src="/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.webp" alt="Brutalist Geometry Beneath a Pale Sky — Weston Digital" class="hero-architecture-img" fetchpriority="high" decoding="sync" />
         </div>
 
         <div class="site-container hero-flagship-content">
@@ -211,7 +211,7 @@ export function renderHomePage() {
             ${LANDING_PAGE_REELS.map(reel => `
               <div class="phone-mockup-frame reel-preview-card" onclick='window.openReelModal(${JSON.stringify(reel)})' style="cursor: pointer;" role="button" tabindex="0" aria-label="Watch ${reel.title} with audio" title="Click to enlarge and play with audio">
                 <!-- Continuously playing silent video from start -->
-                <video src="${reel.videoSrc}" autoplay loop muted playsinline preload="auto" class="phone-media-video"></video>
+                <video src="${reel.videoSrc}" autoplay loop muted playsinline preload="metadata" class="phone-media-video"></video>
                 <div class="phone-overlay-gradient"></div>
 
                 <!-- Top sound & preview badges -->
@@ -516,7 +516,7 @@ function renderProjectCards() {
           <div class="project-carousel-wrap" data-carousel-id="${project.id}">
             <div class="project-carousel-slides">
               ${photos.map((photo, idx) => `
-                <img src="${photo}" alt="${project.name} preview screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager">
+                <img src="${photo}" alt="${project.name} preview screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager" decoding="async">
               `).join('')}
             </div>
 
@@ -599,7 +599,7 @@ function renderProjectCards() {
           <div class="project-carousel-wrap" data-carousel-id="${project.id}">
             <div class="project-carousel-slides">
               ${photos.map((photo, idx) => `
-                <img src="${photo}" alt="${project.name} interface screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager">
+                <img src="${photo}" alt="${project.name} interface screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager" decoding="async">
               `).join('')}
             </div>
 
@@ -665,7 +665,7 @@ function renderPrincipalCards() {
       </div>
 
       <div class="principal-img-wrap">
-        <img src="${m.photo}" alt="${m.name} - ${m.role}" class="principal-portrait" loading="eager">
+        <img src="${m.photo}" alt="${m.name} - ${m.role}" class="principal-portrait" loading="eager" decoding="async">
         <div class="principal-card-overlay">
           <h3 class="principal-name">${m.name}</h3>
           <p class="principal-role">${m.role}</p>
@@ -733,7 +733,7 @@ function renderClientCards() {
       <div class="client-carousel-wrap" data-carousel-id="${client.id}">
         <div class="client-carousel-slides">
           ${(client.photos && client.photos.length > 0 ? client.photos : [client.heroImage]).map((photo, idx) => `
-            <img src="${photo}" alt="${client.name} photograph ${idx + 1}" class="client-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager">
+            <img src="${photo}" alt="${client.name} photograph ${idx + 1}" class="client-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager" decoding="async">
           `).join('')}
         </div>
         
@@ -767,7 +767,7 @@ function renderClientCards() {
             <h3 class="client-card-name">${client.name}</h3>
           </div>
           ${client.logo ? `
-            <img src="${client.logo}" alt="${client.name} Logo" class="client-card-logo" loading="lazy">
+            <img src="${client.logo}" alt="${client.name} Logo" class="client-card-logo" loading="eager" decoding="async">
           ` : ''}
         </div>
 

@@ -9,8 +9,9 @@ import { renderMemberModal, initMemberModal } from './components/MemberModal.js'
 import { renderProjectDossierModal, initProjectDossierModal } from './components/ProjectDossierModal.js';
 import { renderClientDossierModal, initClientDossierModal } from './components/ClientDossierModal.js';
 import { initToastSystem } from './components/Toast.js';
+import { initAssetPreloader } from './utils/preloader.js';
 
-const HERO_IMAGE_SRC = '/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.png';
+const HERO_IMAGE_SRC = '/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.webp';
 
 function preloadHeroImage() {
   return new Promise((resolve) => {
@@ -69,6 +70,9 @@ function bootstrapApp() {
 
   // Initialize Routing
   initRouter();
+
+  // Preload remaining portfolio images & reels in background
+  initAssetPreloader();
 }
 
 async function startApp() {

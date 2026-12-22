@@ -71,7 +71,7 @@ export function renderClientDossierModal() {
 
             <div class="client-dossier-brand-row">
               <h2 class="client-dossier-title" id="client-modal-name">KIDS WORLD KALAMBOLI</h2>
-              <img src="/assets/clients/kids-world-kalamboli/logo.png" alt="Client Logo" id="client-modal-logo" class="client-dossier-logo" />
+              <img src="/assets/clients/kids-world-kalamboli/logo.webp" alt="Client Logo" id="client-modal-logo" class="client-dossier-logo" />
             </div>
 
             <div class="client-dossier-subtitle" id="client-modal-tagline">
