@@ -159,11 +159,73 @@
   border-color: #171513;
 }
 
-#content-mount > main:not(#main-content) {
+@media (max-width: 767px) {
+  .site-header .header-inner {
+    height: 60px;
+    gap: 0.5rem;
+  }
+
+  .site-header .brand-logo {
+    font-size: 16px;
+    gap: 0.45rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .site-header .brand-icon-mark {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .site-header .brand-tagline-badge {
+    font-size: 8.5px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+
+  .site-header .header-actions {
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .site-header .header-actions #header-cta-btn {
+    padding: 0.55rem 1.05rem;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    gap: 0.4rem;
+  }
+
+  .site-header #mobile-menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .site-header .brand-logo {
+    font-size: 14.5px;
+    gap: 0.35rem;
+  }
+
+  .site-header .brand-tagline-badge {
+    font-size: 8px;
+    padding: 1px 5px;
+  }
+
+  .site-header .header-actions #header-cta-btn {
+    padding: 0.48rem 0.85rem;
+    font-size: 9.5px;
+  }
+}
+
+#content-mount>main:not(#main-content) {
   padding-top: calc(68px + 2rem);
 }
 
 @media (min-width: 1200px) {
+
   /* On ultra-wide desktop keep nav visible, menu button remains available as studio drawer toggle */
   .mobile-menu-btn {
     border-color: var(--hairline-strong);
@@ -285,24 +347,26 @@
 
 /* Footer */
 .site-footer {
-  background-color: var(--surface-card);
-  border-top: 1px solid var(--hairline);
-  padding-top: 4rem;
-  padding-bottom: 5rem;
+  background-color: var(--surface-dark);
+  color: var(--text-inverse);
+  border-top: 1px solid var(--hairline-dark);
+  padding-top: 2.75rem;
+  padding-bottom: 2.5rem;
   margin-top: auto;
 }
 
 @media (max-width: 767px) {
   .site-footer {
-    padding-bottom: calc(5rem + 50px); /* extra padding for mobile bottom bar */
+    padding-bottom: calc(5rem + 50px);
+    /* extra padding for mobile bottom bar */
   }
 }
 
 .footer-top-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-bottom: 3rem;
+  gap: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 @media (min-width: 768px) {
@@ -323,14 +387,21 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: #ffffff;
   margin-bottom: 0.75rem;
 }
 
 .footer-brand p {
   max-width: 380px;
-  color: var(--on-surface-variant);
+  color: #a9a29c;
   font-size: 13px;
   line-height: 1.6;
+}
+
+.site-footer .footer-brand .badge-chip {
+  background: var(--surface-dark-card);
+  border-color: var(--surface-dark-border);
+  color: var(--accent-mauve);
 }
 
 .footer-col-title {
@@ -339,7 +410,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--accent-mauve);
   margin-bottom: 1rem;
 }
 
@@ -350,15 +421,19 @@
   gap: 0.6rem;
 }
 
+.footer-col-list strong {
+  color: #ffffff;
+}
+
 .footer-col-list a,
 .footer-col-list span {
   font-size: 13px;
-  color: var(--on-surface-variant);
+  color: #a9a29c;
   transition: color var(--transition-fast);
 }
 
 .footer-col-list a:hover {
-  color: var(--primary);
+  color: #ffffff;
 }
 
 .footer-email-link {
@@ -368,13 +443,13 @@
   font-family: var(--font-label);
   font-size: 13.5px !important;
   font-weight: 600;
-  color: var(--primary) !important;
+  color: #ffffff !important;
   text-decoration: none;
   transition: all var(--transition-fast);
 }
 
 .footer-email-link:hover {
-  color: var(--secondary) !important;
+  color: var(--accent-mauve) !important;
   transform: translateX(2px);
 }
 
@@ -386,7 +461,8 @@
   flex-wrap: wrap;
 }
 
-.footer-email-pill {
+.footer-email-pill,
+.footer-col-list a.footer-email-pill {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-label);
@@ -395,18 +471,19 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.15rem 0.45rem;
-  background-color: var(--surface-inset);
-  border: 1px solid var(--hairline);
+  background-color: var(--surface-dark-card);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-xs);
-  color: var(--text-muted);
+  color: #ffffff;
   text-decoration: none;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
-.footer-email-pill:hover {
-  color: var(--primary);
-  border-color: var(--primary);
+.footer-email-pill:hover,
+.footer-col-list a.footer-email-pill:hover {
+  color: #191816;
+  border-color: #ffffff;
   background-color: #ffffff;
 }
 
@@ -417,13 +494,13 @@
   font-family: var(--font-label);
   font-size: 13px !important;
   font-weight: 600;
-  color: var(--primary) !important;
+  color: #ffffff !important;
   text-decoration: none;
   transition: all var(--transition-fast);
 }
 
 .footer-whatsapp-link:hover {
-  color: #128C7E !important;
+  color: #25D366 !important;
   transform: translateX(3px);
 }
 
@@ -434,12 +511,12 @@
   justify-content: space-between;
   align-items: flex-start;
   padding-top: 2rem;
-  border-top: 1px solid var(--hairline-subtle);
+  border-top: 1px solid var(--hairline-dark);
   font-family: var(--font-label);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #8b837e;
 }
 
 @media (min-width: 768px) {
@@ -459,5 +536,135 @@
 @media (max-width: 991px) {
   .grid-12 {
     gap: 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    background-color: var(--surface-dark);
+    color: var(--text-inverse);
+    border-top: 1px solid var(--hairline-dark);
+    padding-top: 1.35rem;
+    padding-bottom: calc(1.1rem + 62px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-top-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 0.85rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--hairline-dark);
+  }
+
+  .footer-brand h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-brand p {
+    color: #a9a29c;
+    font-size: 11px;
+    line-height: 1.45;
+    max-width: 100%;
+  }
+
+  .footer-brand > div {
+    margin-top: 0.55rem !important;
+  }
+
+  .footer-brand .badge-chip {
+    background: var(--surface-dark-card);
+    border-color: var(--surface-dark-border);
+    color: var(--accent-mauve);
+    font-size: 8px;
+    padding: 0.2rem 0.55rem;
+  }
+
+  .footer-col:nth-child(4) {
+    grid-column: 1 / -1;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--hairline-dark);
+  }
+
+  .footer-col-title {
+    color: var(--accent-mauve);
+    font-size: 9px;
+    margin-bottom: 0.45rem;
+  }
+
+  .footer-col-list {
+    gap: 0.35rem;
+  }
+
+  .footer-col-list strong {
+    color: #ffffff;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-col-list span {
+    color: #a9a29c;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .footer-col-list > div[style] {
+    margin-top: 0.45rem !important;
+  }
+
+  .footer-email-link {
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+  }
+
+  .footer-email-actions {
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+  }
+
+  .site-footer .footer-email-pill,
+  .site-footer .footer-col-list a.footer-email-pill {
+    background-color: var(--surface-dark-card);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 8.5px;
+    padding: 0.18rem 0.45rem;
+  }
+
+  .footer-col:nth-child(4) .footer-col-list > li:last-child {
+    margin-top: 0.55rem !important;
+  }
+
+  .footer-col:nth-child(4) .footer-col-list > li:last-child > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem !important;
+  }
+
+  .footer-whatsapp-link {
+    color: #ffffff !important;
+    font-size: 10.5px !important;
+    gap: 0.3rem;
+  }
+
+  .footer-whatsapp-link > span:last-child {
+    display: none;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top-color: var(--hairline-dark);
+    color: #8b837e;
+    font-size: 8px;
+    flex-wrap: wrap;
   }
 }

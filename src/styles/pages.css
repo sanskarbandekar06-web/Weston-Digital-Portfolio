@@ -266,8 +266,8 @@
    HOMEPAGE: SECTION 00 // COLLECTIVE SQUAD & MEMBERS
    ------------------------------------------------------------- */
 .section-members-squad {
-  padding-top: 4.5rem;
-  padding-bottom: 4rem;
+  padding-top: 2.75rem;
+  padding-bottom: 2.75rem;
   border-top: 1px solid var(--hairline);
   background-color: var(--canvas-base);
   position: relative;
@@ -300,38 +300,124 @@
 @media (max-width: 767px) {
   .hero-flagship {
     min-height: 100vh;
-    padding-top: calc(54px + 1rem);
-    padding-bottom: 1.5rem;
+    min-height: 100dvh;
+    padding-top: calc(60px + 1.15rem);
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    justify-content: space-between;
+  }
+
+  .hero-flagship-content {
+    padding-top: 0.75rem;
+    justify-content: center;
+    gap: 1rem;
   }
 
   .hero-architecture-img {
-    object-position: 80% bottom;
-    opacity: 0.45;
+    object-position: 82% bottom;
+    opacity: 0.38;
+  }
+
+  .hero-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .hero-masthead-grid {
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 1.15rem;
+  }
+
+  .hero-display-giant {
+    font-size: clamp(68px, 20vw, 92px);
+    line-height: 0.88;
   }
 
   .hero-row-digital {
     margin-left: 0;
   }
 
+  .hero-poetic-flourish {
+    padding-top: 0.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .hero-poetic-couplet {
+    font-size: clamp(17.5px, 5vw, 22px);
+    line-height: 1.1;
+  }
+
   .hero-narrative-group {
+    margin-top: 0.25rem;
     margin-left: 0;
     max-width: 100%;
   }
 
-  .hero-poetic-flourish {
-    padding-top: 0.25rem;
-    gap: 0.5rem;
+  .hero-mission-p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #2b2723;
+    margin-bottom: 1.25rem;
+    max-width: 34ch;
+  }
+
+  .hero-mission-p br {
+    display: none;
+  }
+
+  .hero-cta-flex {
+    gap: 0.85rem;
+  }
+
+  .hero-btn-pill-primary {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    padding: 0.85rem 1.5rem;
+    gap: 0.6rem;
+  }
+
+  .hero-btn-pill-primary svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-btn-circle-down {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero-btn-circle-down svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .hero-bottom-ticker {
+    margin-top: 1.25rem;
+    padding: 0.75rem 0 0.5rem 0;
   }
 
   .hero-ticker-container {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.65rem;
+    gap: 0.55rem;
+    padding-top: 0.75rem;
+  }
+
+  .hero-services-labels {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    gap: 0.4rem 0.55rem;
+    line-height: 1.45;
+  }
+
+  .hero-discover-trigger {
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
   }
 }
 
@@ -460,7 +546,7 @@
   left: 0;
   right: 0;
   padding: 1rem 0.75rem 0.75rem;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(20, 18, 16, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(20, 18, 16, 0.88) 100%);
   color: #ffffff;
 }
 
@@ -497,6 +583,80 @@
   text-transform: uppercase;
   color: var(--primary);
   border-top: 1px solid var(--hairline-subtle);
+}
+
+@media (max-width: 767px) {
+  .section-members-squad {
+    padding-top: 1.15rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-meta-bar {
+    padding-bottom: 0.6rem;
+    gap: 0.3rem 0.75rem;
+    font-size: 8.5px;
+  }
+
+  .hero-meta-badge {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    line-height: 1.35;
+  }
+
+  .hero-title-area {
+    padding: 0.65rem 0 0.2rem;
+  }
+
+  .hero-script-flourish {
+    font-size: 20px;
+    margin-bottom: 0.15rem;
+  }
+
+  #heading-members.hero-display-title {
+    font-size: clamp(32px, 9.5vw, 42px);
+    line-height: 0.94;
+  }
+
+  .hero-principals-grid {
+    gap: 0.6rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .principal-card-header {
+    padding: 0.35rem 0.5rem;
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+    gap: 0.25rem;
+  }
+
+  .principal-img-wrap {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .principal-portrait {
+    object-position: center 28%;
+    filter: grayscale(0%) contrast(100%);
+  }
+
+  .principal-card-overlay {
+    padding: 0.75rem 0.5rem 0.45rem;
+  }
+
+  .principal-name {
+    font-size: 15.5px;
+    line-height: 1.05;
+  }
+
+  .principal-role {
+    font-size: 7.5px;
+    line-height: 1.25;
+    margin-top: 0.15rem;
+  }
+
+  .principal-card-footer {
+    padding: 0.45rem 0.5rem;
+    font-size: 8px;
+  }
 }
 
 /* Hero Controls & Telemetry Bar */
@@ -689,18 +849,16 @@
 .section-reels-dark {
   background-color: var(--surface-dark);
   color: var(--text-inverse);
-  padding: 5rem 0;
+  padding: 2.75rem 0;
   position: relative;
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
 }
 
 .reels-grid-4 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
 }
 
 @media (min-width: 992px) {
@@ -710,14 +868,123 @@
   }
 }
 
+@media (max-width: 767px) {
+  .section-reels-dark {
+    padding: 1.25rem 0 1.5rem;
+  }
+
+  .section-reels-dark .site-container>div:first-child {
+    gap: 0.25rem !important;
+  }
+
+  .section-reels-dark .script-flourish {
+    font-size: 20px !important;
+    line-height: 1.1;
+  }
+
+  .section-reels-dark .site-container>div:first-child>div {
+    gap: 0.35rem !important;
+  }
+
+  .section-reels-dark .label-md {
+    font-size: 9px;
+    margin-bottom: 0.1rem !important;
+  }
+
+  #heading-reels {
+    font-size: clamp(22px, 6.5vw, 30px);
+    line-height: 1;
+  }
+
+  .section-reels-dark .site-container>div:first-child p {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .reels-grid-4 {
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+
+  .section-reels-dark .phone-mockup-frame {
+    aspect-ratio: 3 / 4.1;
+    border-radius: 14px;
+  }
+
+  .section-reels-dark .phone-mockup-frame::before {
+    top: 6px;
+    width: 32px;
+    height: 3px;
+  }
+
+  .section-reels-dark .reel-top-badges {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .section-reels-dark .reel-top-badges .badge-chip {
+    font-size: 7px !important;
+    padding: 0.1rem 0.32rem !important;
+  }
+
+  .section-reels-dark .play-btn-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .section-reels-dark .picture-hover-tag {
+    display: none;
+  }
+
+  .section-reels-dark .phone-content {
+    padding: 0.6rem 0.55rem;
+  }
+
+  .section-reels-dark .phone-content .label-sm {
+    font-size: 7.5px;
+  }
+
+  .section-reels-dark .phone-content .headline-sm {
+    font-size: 12.5px !important;
+    line-height: 1.1;
+    margin: 0.1rem 0 !important;
+  }
+
+  .section-reels-dark .phone-content>div {
+    font-size: 7.5px !important;
+    padding-top: 0.25rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  .section-reels-dark .site-container>div:nth-child(3) {
+    margin-top: 0.85rem !important;
+  }
+
+  .section-reels-dark .site-container>div:nth-child(3) .btn-lg {
+    padding: 0.55rem 1rem;
+    font-size: 9.5px;
+    gap: 0.45rem !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .section-reels-dark .site-container>div:nth-child(4) {
+    display: none !important;
+  }
+}
+
 /* -------------------------------------------------------------
    SERVICES & 4-STEP SPRINT CADENCE
    ------------------------------------------------------------- */
 .section-services-cadence {
-  padding: 5rem 0;
+  padding: 2.75rem 0;
   border-top: 1px solid var(--hairline);
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 600px;
+}
+
+@media (max-width: 767px) {
+  .section-services-cadence {
+    padding: 1.25rem 0 1.5rem;
+  }
 }
 
 .cadence-steps-grid {
@@ -809,20 +1076,92 @@
    CONTACT & PROJECT COMMISSION FORM
    ------------------------------------------------------------- */
 .section-contact-commission {
-  padding: 5rem 0;
+  padding: 2.75rem 0;
   border-top: 1px solid var(--hairline);
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 650px;
 }
 
 .commission-box {
   background-color: var(--surface-card);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
-  padding: 2rem;
+  padding: 1.75rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .section-contact-commission {
+    padding: 1.25rem 0 1.5rem;
+  }
+
+  .commission-box {
+    padding: 1rem 0.9rem;
+    gap: 0.85rem;
+  }
+
+  #commission-intake .label-md {
+    font-size: 9px;
+  }
+
+  #heading-commission {
+    font-size: clamp(23px, 6.8vw, 30px) !important;
+    line-height: 1.02 !important;
+    margin: 0.25rem 0 0.45rem !important;
+  }
+
+  #commission-intake .body-lg {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0 !important;
+  }
+
+  #home-commission-form > div:first-child {
+    margin-bottom: 0.65rem !important;
+  }
+
+  #home-commission-form .form-label {
+    font-size: 8.5px;
+    margin-bottom: 0.25rem !important;
+  }
+
+  #form-discipline-pills {
+    gap: 0.35rem;
+  }
+
+  #form-discipline-pills .filter-pill {
+    padding: 0.35rem 0.65rem;
+    font-size: 9px;
+  }
+
+  #home-commission-form .commission-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  #home-commission-form .form-input {
+    padding: 0.5rem 0.6rem;
+    font-size: 11px;
+  }
+
+  #home-commission-form .form-group:has(.form-textarea) {
+    margin-bottom: 0.75rem !important;
+  }
+
+  #home-commission-form .form-textarea {
+    padding: 0.5rem 0.6rem;
+    font-size: 11px;
+    min-height: 62px;
+    height: 62px;
+  }
+
+  #home-commission-form button[type="submit"] {
+    width: 100%;
+    justify-content: center;
+    padding: 0.68rem 1.2rem;
+    font-size: 10.5px;
+  }
 }
 
 @media (min-width: 992px) {

@@ -165,9 +165,9 @@ export function renderHomePage() {
       </section>
 
       <!-- SECTION 01 // WEBSITES & DIGITAL SYSTEMS -->
-      <section class="section-works-archive" id="websites" aria-labelledby="heading-websites" style="padding-top: 5rem; padding-bottom: 5rem; border-top: 1px solid var(--hairline);">
+      <section class="section-works-archive" id="websites" aria-labelledby="heading-websites" style="padding-top: 2.75rem; padding-bottom: 2.75rem; border-top: 1px solid var(--hairline);">
         <div class="site-container">
-          <div class="works-header-row works-systems-header" style="margin-bottom: 2.5rem;">
+          <div class="works-header-row works-systems-header" style="margin-bottom: 1.5rem;">
             <div class="works-systems-title-wrap">
               <span class="label-md" style="color: var(--secondary);">SECTION 01 // DIGITAL ARCHITECTURE & SYSTEMS</span>
               <h2 class="display-lg section-systems-heading" id="heading-websites">WEBSITES & DIGITAL SYSTEMS</h2>
@@ -249,28 +249,19 @@ export function renderHomePage() {
           </div>
 
           <!-- View More Reels Redirect Button -->
-          <div style="text-align: center; margin-top: 3rem;">
+          <div style="text-align: center; margin-top: 1.75rem;">
             <a href="#/reels-vault" class="btn btn-dark btn-lg" style="display: inline-flex; align-items: center; gap: 0.75rem; border: 1px solid rgba(255,255,255,0.25);">
               <span>VIEW MORE REELS (9:16 CINEMA VAULT)</span>
               <span>↗</span>
-            </a>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline-dark);">
-            <div style="font-family: var(--font-label); font-size: 11px; letter-spacing: 0.1em; color: #a9a29c;">
-              ALL COMMERCIAL FOOTAGE AT 4K 60P / STEREO AUDIO MASTERING
-            </div>
-            <a href="#/reels-vault" class="btn btn-dark btn-sm">
-              EXPLORE FULL REEL VAULT ↗
             </a>
           </div>
         </div>
       </section>
 
       <!-- SECTION 03 // CLIENTS -->
-      <section class="section-works-archive" id="clients" aria-labelledby="heading-clients" style="padding-top: 5rem; padding-bottom: 5rem; border-top: 1px solid var(--hairline);">
+      <section class="section-works-archive" id="clients" aria-labelledby="heading-clients" style="padding-top: 2.75rem; padding-bottom: 2.75rem; border-top: 1px solid var(--hairline);">
         <div class="site-container">
-          <div class="works-header-row" style="margin-bottom: 2rem;">
+          <div class="works-header-row" style="margin-bottom: 1.25rem;">
             <div>
               <span class="label-md" style="color: var(--secondary); letter-spacing: 0.12em;">SECTION 03 // CLIENTS</span>
               <h2 class="display-lg" id="heading-clients" style="margin: 0.4rem 0 0.35rem;">

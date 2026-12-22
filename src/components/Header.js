@@ -36,10 +36,6 @@ export function renderHeader(currentRoute = '#/') {
             <span>START PROJECT</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          
-          <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open mobile menu" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          </button>
         </div>
       </div>
     </header>
@@ -166,7 +162,15 @@ export function initHeaderEvents() {
         history.replaceState(null, '', `#${sectionId}`);
       } catch (_) {}
     } else {
-      window.location.hash = `#${sectionId}`;
+      window.location.hash = '#/';
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const headerHeight = document.getElementById('main-header')?.offsetHeight || 70;
+          const pos = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12);
+          window.scrollTo({ top: pos, behavior: 'smooth' });
+        }
+      }, 120);
     }
   };
 
@@ -193,7 +197,7 @@ export function initHeaderEvents() {
 
   document.addEventListener('click', (e) => {
     if (drawer && drawer.classList.contains('open')) {
-      if (!drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
+      if (!drawer.contains(e.target) && (!toggleBtn || !toggleBtn.contains(e.target))) {
         window.closeMobileDrawer();
       }
     }
