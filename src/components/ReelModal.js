@@ -70,7 +70,6 @@ export function initReelModal() {
   const titleEl = document.getElementById('reel-modal-title');
   const descEl = document.getElementById('reel-modal-desc');
   const contribEl = document.getElementById('reel-modal-contrib');
-  const viewsEl = document.getElementById('reel-modal-views');
   const soundBtn = document.getElementById('reel-sound-toggle');
   const soundIcon = document.getElementById('sound-icon');
   const soundLabel = document.getElementById('sound-label');
@@ -84,12 +83,11 @@ export function initReelModal() {
   window.openReelModal = (reelData) => {
     if (!reelData || !reelData.videoSrc) return;
 
-    badge.textContent = `${reelData.duration || '0:30'} • 4K 9:16 CINEMA`;
-    clientEl.textContent = (reelData.client || 'WESTON DIGITAL').toUpperCase();
-    titleEl.textContent = reelData.title || 'CINEMATIC REEL';
-    descEl.textContent = reelData.description || 'Continuous dynamic storytelling crafted for retention.';
-    contribEl.textContent = reelData.director ? `DIRECTION: ${reelData.director}` : 'WESTON DIGITAL COLLECTIVE';
-    viewsEl.textContent = reelData.views || '14.2M VIEWS';
+    if (badge) badge.textContent = `${reelData.duration || '0:30'} • 4K 9:16 CINEMA`;
+    if (clientEl) clientEl.textContent = (reelData.client || 'WESTON DIGITAL').toUpperCase();
+    if (titleEl) titleEl.textContent = reelData.title || 'CINEMATIC REEL';
+    if (descEl) descEl.textContent = reelData.description || 'Continuous dynamic storytelling crafted for retention.';
+    if (contribEl) contribEl.textContent = reelData.director ? `DIRECTION: ${reelData.director}` : 'WESTON DIGITAL COLLECTIVE';
 
     // Set video source
     video.src = reelData.videoSrc;

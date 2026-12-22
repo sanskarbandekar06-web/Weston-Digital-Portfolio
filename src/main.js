@@ -10,6 +10,39 @@ import { renderProjectDossierModal, initProjectDossierModal } from './components
 import { renderClientDossierModal, initClientDossierModal } from './components/ClientDossierModal.js';
 import { initToastSystem } from './components/Toast.js';
 
+const HERO_IMAGE_SRC = '/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.png';
+
+function preloadHeroImage() {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.fetchPriority = 'high';
+    img.src = HERO_IMAGE_SRC;
+
+    const done = () => resolve();
+
+    if (img.complete) {
+      if (img.decode) {
+        img.decode().then(done).catch(done);
+      } else {
+        done();
+      }
+      return;
+    }
+
+    img.onload = () => {
+      if (img.decode) {
+        img.decode().then(done).catch(done);
+      } else {
+        done();
+      }
+    };
+    img.onerror = done;
+
+    // Safety fallback so a slow or offline network never blocks app mount indefinitely
+    setTimeout(done, 4000);
+  });
+}
+
 function bootstrapApp() {
   const app = document.getElementById('app');
   if (!app) return;
@@ -38,8 +71,13 @@ function bootstrapApp() {
   initRouter();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootstrapApp);
-} else {
+async function startApp() {
+  await preloadHeroImage();
   bootstrapApp();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startApp);
+} else {
+  startApp();
 }

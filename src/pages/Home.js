@@ -52,7 +52,7 @@ export function renderHomePage() {
       <section class="hero-flagship" id="hero" aria-label="Weston Digital Editorial Hero">
         <!-- Brutalist Architecture Background Layer -->
         <div class="hero-bg-architecture" aria-hidden="true">
-          <img src="/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.png" alt="Brutalist Geometry Beneath a Pale Sky — Weston Digital" class="hero-architecture-img" />
+          <img src="/assets/Brutalist%20Geometry%20Beneath%20a%20Pale%20Sky.png" alt="Brutalist Geometry Beneath a Pale Sky — Weston Digital" class="hero-architecture-img" fetchpriority="high" decoding="sync" />
         </div>
 
         <div class="site-container hero-flagship-content">
