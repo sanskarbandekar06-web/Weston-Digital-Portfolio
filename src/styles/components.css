@@ -1891,14 +1891,14 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 1100px) and (min-width: 769px) {
+@media (max-width: 899px) and (min-width: 769px) {
   .digital-systems-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 900px) {
   .digital-systems-grid .browser-header-bar,
   .digital-systems-grid .desktop-app-header-bar {
     padding: 0.45rem 0.65rem;
@@ -3483,7 +3483,7 @@
 }
 
 /* Tablet & Mobile Responsiveness */
-@media (max-width: 1023px) {
+@media (max-width: 899px) {
   .process-cards-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;

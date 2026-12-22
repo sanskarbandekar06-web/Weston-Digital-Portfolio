@@ -81,9 +81,10 @@
   list-style: none;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 768px) {
   .nav-links {
     display: flex;
+    gap: clamp(0.75rem, 1.4vw, 2.2rem);
   }
 }
 
@@ -375,7 +376,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .footer-top-grid {
     grid-template-columns: 2.5fr 1fr 1fr 1.2fr;
   }
