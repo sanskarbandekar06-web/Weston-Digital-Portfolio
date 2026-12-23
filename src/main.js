@@ -75,8 +75,8 @@ function bootstrapApp() {
   initAssetPreloader();
 }
 
-async function startApp() {
-  await preloadHeroImage();
+function startApp() {
+  preloadHeroImage();
   bootstrapApp();
 }
 

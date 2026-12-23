@@ -210,8 +210,8 @@ export function renderHomePage() {
           <div class="reels-grid-4">
             ${LANDING_PAGE_REELS.map(reel => `
               <div class="phone-mockup-frame reel-preview-card" onclick='window.openReelModal(${JSON.stringify(reel)})' style="cursor: pointer;" role="button" tabindex="0" aria-label="Watch ${reel.title} with audio" title="Click to enlarge and play with audio">
-                <!-- Continuously playing silent video from start -->
-                <video src="${reel.videoSrc}" autoplay loop muted playsinline preload="metadata" class="phone-media-video"></video>
+                <!-- Continuously playing silent video when in viewport -->
+                <video src="${reel.videoSrc}" loop muted playsinline preload="metadata" class="phone-media-video"></video>
                 <div class="phone-overlay-gradient"></div>
 
                 <!-- Top sound & preview badges -->
@@ -507,7 +507,7 @@ function renderProjectCards() {
           <div class="project-carousel-wrap" data-carousel-id="${project.id}">
             <div class="project-carousel-slides">
               ${photos.map((photo, idx) => `
-                <img src="${photo}" alt="${project.name} preview screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager" decoding="async">
+                <img src="${photo}" alt="${project.name} preview screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async">
               `).join('')}
             </div>
 
@@ -590,7 +590,7 @@ function renderProjectCards() {
           <div class="project-carousel-wrap" data-carousel-id="${project.id}">
             <div class="project-carousel-slides">
               ${photos.map((photo, idx) => `
-                <img src="${photo}" alt="${project.name} interface screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager" decoding="async">
+                <img src="${photo}" alt="${project.name} interface screenshot ${idx + 1}" class="project-carousel-slide ${idx === 0 ? 'active' : ''}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async">
               `).join('')}
             </div>
 
@@ -724,7 +724,7 @@ function renderClientCards() {
       <div class="client-carousel-wrap" data-carousel-id="${client.id}">
         <div class="client-carousel-slides">
           ${(client.photos && client.photos.length > 0 ? client.photos : [client.heroImage]).map((photo, idx) => `
-            <img src="${photo}" alt="${client.name} photograph ${idx + 1}" class="client-carousel-slide ${idx === 0 ? 'active' : ''}" loading="eager" decoding="async">
+            <img src="${photo}" alt="${client.name} photograph ${idx + 1}" class="client-carousel-slide ${idx === 0 ? 'active' : ''}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async">
           `).join('')}
         </div>
         
@@ -933,21 +933,9 @@ export function initHomeEvents() {
   previewVideos.forEach(v => {
     v.muted = true;
     v.playsInline = true;
-
-    const startPlay = () => {
-      v.muted = true;
-      const p = v.play();
-      if (p !== undefined) {
-        p.catch(() => {});
-      }
-    };
-
-    startPlay();
-    v.addEventListener('loadeddata', startPlay, { once: true });
-    v.addEventListener('canplay', startPlay, { once: true });
   });
 
-  // Keep videos looping smoothly whenever near the reels section
+  // Play preview videos only when #reels is near/in viewport; pause when off-screen to prevent GPU/CPU lag
   const reelsSection = document.getElementById('reels');
   if (reelsSection && 'IntersectionObserver' in window) {
     const reelsObserver = new IntersectionObserver((entries) => {
@@ -959,9 +947,15 @@ export function initHomeEvents() {
               v.play().catch(() => {});
             }
           });
+        } else {
+          previewVideos.forEach(v => {
+            if (!v.paused) {
+              v.pause();
+            }
+          });
         }
       });
-    }, { rootMargin: '400px 0px', threshold: 0 });
+    }, { rootMargin: '250px 0px', threshold: 0 });
 
     reelsObserver.observe(reelsSection);
   }

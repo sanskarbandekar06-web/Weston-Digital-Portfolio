@@ -102,31 +102,18 @@ function collectAllPortfolioImages() {
 }
 
 export function initAssetPreloader() {
-  setTimeout(async () => {
-    // 1. Preload all portfolio images in controlled batches
+  const scheduleIdle = window.requestIdleCallback
+    ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
+    : (cb) => setTimeout(cb, 800);
+
+  scheduleIdle(async () => {
+    // 1. Gently preload portfolio images in small batches without blocking scroll/paint
     const allImages = collectAllPortfolioImages();
-    await preloadImageQueue(allImages, 8);
+    await preloadImageQueue(allImages, 3);
 
-    // 2. Upgrade visible landing-page reels to full buffer preload after images settle
-    const landingVideos = document.querySelectorAll('#reels .phone-media-video');
-    landingVideos.forEach((v) => {
-      v.preload = 'auto';
-      if (v.paused) {
-        v.muted = true;
-        v.play().catch(() => {});
-      }
-    });
-
+    // 2. Warm metadata only for the 4 landing reels (avoid downloading 230MB+ of 4K video upfront)
     for (const reel of LANDING_PAGE_REELS) {
-      preloadedVideos.add(`auto:${reel.videoSrc}`);
-    }
-
-    // 3. Preload metadata for remaining Reels Vault videos in background
-    const extraReels = ALL_REELS.filter(
-      (r) => !LANDING_PAGE_REELS.some((lr) => lr.id === r.id)
-    );
-    for (const reel of extraReels) {
       await warmVideoElement(reel.videoSrc, 'metadata');
     }
-  }, 50);
+  });
 }
