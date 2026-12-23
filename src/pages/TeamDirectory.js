@@ -2,7 +2,7 @@
  * WESTON DIGITAL — TEAM SQUAD DIRECTORY
  * Core squad arranged in requested sequence:
  * 1. Sanskar Bandekar — Web Developer (~1.5 Yrs) & Social Media
- * 2. Durwank Parab — Social Media Handler & Video Editor
+ * 2. YASH MALANKAR — Social Media Handler & Video Editor
  * 3. Amey Dalvi — Marketing Head & Manager
  * 4. Parth Patil — Web Developer (3+ Yrs Experience)
  * 
@@ -156,7 +156,7 @@ export function renderTeamDirectoryPage() {
               <tr>
                 <th style="min-width: 180px;">ENGAGEMENT MODEL</th>
                 <th style="min-width: 220px;">SANSKAR BANDEKAR (WEB & SOCIAL)</th>
-                <th style="min-width: 220px;">DURWANK PARAB (SOCIAL & EDITING)</th>
+                <th style="min-width: 220px;">YASH MALANKAR (SOCIAL & EDITING)</th>
                 <th style="min-width: 220px;">AMEY DALVI (MARKETING HEAD)</th>
                 <th style="min-width: 220px;">PARTH PATIL (WEB DEVELOPER)</th>
               </tr>

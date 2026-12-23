@@ -2,7 +2,7 @@
  * WESTON DIGITAL — TEAM DATA LAYER
  * The core collective arranged in the approved sequence:
  * 1. Sanskar Bandekar — Web Developer & Social Media Specialist
- * 2. Durwank Parab — Social Media Manager & Video Editor
+ * 2. YASH MALANKAR — Social Media Manager & Video Editor
  * 3. Amey Dalvi — Marketing Head
  * 4. Parth Patil — Web Developer
  * 
@@ -42,10 +42,10 @@ export const TEAM_MEMBERS = [
   },
   {
     id: 'member-02',
-    slug: 'durwank-parab',
+    slug: 'YASH MALANKAR',
     profileNumber: '02 // CORE TEAM PROFILE',
     code: '02. / SOCIAL & EDITING',
-    name: 'Durwank Parab',
+    name: 'YASH MALANKAR',
     photo: '/assets/team/member_4.jpeg',
     role: 'Social Media Manager & Video Editor',
     designation: 'Social Media Manager & Video Editor',
