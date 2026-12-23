@@ -25,7 +25,7 @@ export function renderHeader(currentRoute = '#/') {
             <li><a href="#members" onclick="window.scrollToSection('members', event)" class="nav-link">MEMBERS</a></li>
             <li><a href="#websites" onclick="window.scrollToSection('websites', event)" class="nav-link">WEBSITES</a></li>
             <li><a href="#reels" onclick="window.scrollToSection('reels', event)" class="nav-link">REELS</a></li>
-            <li><a href="#clients" onclick="window.scrollToSection('clients', event)" class="nav-link">CLIENTS</a></li>
+            <li hidden style="display: none;"><a href="#clients" onclick="window.scrollToSection('clients', event)" class="nav-link">CLIENTS</a></li>
             <li><a href="#services-workflow" onclick="window.scrollToSection('services-workflow', event)" class="nav-link">WORKFLOW</a></li>
             <li><a href="#commission-intake" onclick="window.scrollToSection('commission-intake', event)" class="nav-link">CONTACT</a></li>
           </ul>
@@ -58,7 +58,7 @@ export function renderHeader(currentRoute = '#/') {
         <li><a href="#members" class="mobile-nav-link" onclick="window.scrollToSection('members', event)"><span>01. MEMBERS</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#websites" class="mobile-nav-link" onclick="window.scrollToSection('websites', event)"><span>02. WEBSITES</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#reels" class="mobile-nav-link" onclick="window.scrollToSection('reels', event)"><span>03. REELS</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
-        <li><a href="#clients" class="mobile-nav-link" onclick="window.scrollToSection('clients', event)"><span>04. CLIENTS</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li hidden style="display: none;"><a href="#clients" class="mobile-nav-link" onclick="window.scrollToSection('clients', event)"><span>04. CLIENTS</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#services-workflow" class="mobile-nav-link" onclick="window.scrollToSection('services-workflow', event)"><span>05. WORKFLOW & CADENCE</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
         <li><a href="#commission-intake" class="mobile-nav-link" onclick="window.scrollToSection('commission-intake', event)"><span>06. CONTACT</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
       </ul>
@@ -88,7 +88,7 @@ export function renderHeader(currentRoute = '#/') {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
         <span>REELS</span>
       </a>
-      <a href="#clients" onclick="window.scrollToSection('clients', event)" class="mobile-bottom-item">
+      <a href="#clients" onclick="window.scrollToSection('clients', event)" class="mobile-bottom-item" hidden style="display: none;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
         <span>CLIENTS</span>
       </a>

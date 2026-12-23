@@ -258,8 +258,8 @@ export function renderHomePage() {
         </div>
       </section>
 
-      <!-- SECTION 03 // CLIENTS -->
-      <section class="section-works-archive" id="clients" aria-labelledby="heading-clients" style="padding-top: 2.75rem; padding-bottom: 2.75rem; border-top: 1px solid var(--hairline);">
+      <!-- SECTION 03 // CLIENTS (Temporarily hidden until requested) -->
+      <section class="section-works-archive" id="clients" hidden aria-hidden="true" aria-labelledby="heading-clients" style="display: none !important; padding-top: 2.75rem; padding-bottom: 2.75rem; border-top: 1px solid var(--hairline);">
         <div class="site-container">
           <div class="works-header-row" style="margin-bottom: 1.25rem;">
             <div>
@@ -1071,40 +1071,49 @@ Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
 ==================================================================`;
 
     const originalBtnText = submitBtn ? submitBtn.innerHTML : 'SUBMIT ENQUIRY ↗';
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `DISPATCHING ENQUIRY...`;
-    }
 
-    // 1. Direct Background Dispatch to digitalweston@outlook.com via FormSubmit AJAX
-    try {
-      await fetch('https://formsubmit.co/ajax/digitalweston@outlook.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `[Weston Digital Enquiry] ${name}${org ? ' — ' + org : ''}`,
-          _template: 'table',
-          _replyto: email || 'digitalweston@outlook.com',
-          'Full Name': name,
-          'Contact Number': phone,
-          'Email Address': email || 'Not provided (Optional)',
-          'Brand / Organization': org || 'Not provided (Optional)',
-          'Disciplines Required': disciplinesStr,
-          'Project Brief': brief,
-          'Formatted Dossier': structuredBrief
-        })
+    // 1. Fire-and-forget Background Dispatch to digitalweston@outlook.com (instant UI, no waiting)
+    fetch('https://formsubmit.co/ajax/digitalweston@outlook.com', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: `[Weston Digital Enquiry] ${name}${org ? ' — ' + org : ''}`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: email || 'digitalweston@outlook.com',
+        'Full Name': name,
+        'Contact Number': phone,
+        'Email Address': email || 'Not provided (Optional)',
+        'Brand / Organization': org || 'Not provided (Optional)',
+        'Disciplines Required': disciplinesStr,
+        'Project Brief': brief,
+        'Formatted Dossier': structuredBrief
+      })
+    })
+      .then(res => res.json().catch(() => ({})).then(data => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (!ok || data.success === 'false' || data.success === false) {
+          const fallbackBtn = document.getElementById('enquiry-outlook-fallback');
+          const statusDot = document.getElementById('enquiry-status-dot');
+          const statusLabel = document.getElementById('enquiry-status-label');
+          if (fallbackBtn) fallbackBtn.style.display = 'inline-flex';
+          if (statusDot) statusDot.style.background = '#c9933e';
+          if (statusLabel) statusLabel.textContent = 'ENQUIRY STAGED — CLICK OPEN OUTLOOK WEB TO SEND';
+        }
+      })
+      .catch(() => {
+        const fallbackBtn = document.getElementById('enquiry-outlook-fallback');
+        if (fallbackBtn) fallbackBtn.style.display = 'inline-flex';
       });
-    } catch (e) {
-      console.info('Background dispatch notification:', e);
-    }
 
-    // 2. Client-side mailto trigger backup
+    // 2. Outlook Web fallback URL
     const mailtoSubject = encodeURIComponent(`[Project Enquiry] ${name}${org ? ' — ' + org : ''}`);
     const mailtoBody = encodeURIComponent(structuredBrief);
-    const mailtoUrl = `mailto:digitalweston@outlook.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const outlookWebUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=digitalweston@outlook.com&subject=${mailtoSubject}&body=${mailtoBody}`;
 
     // 3. WhatsApp notification URLs
     const waText = encodeURIComponent(`*New Project Enquiry — Weston Digital*\n\n*Client:* ${name}\n*Contact:* ${phone}\n*Email:* ${email || 'N/A'}\n*Brand:* ${org || 'N/A'}\n*Disciplines:* ${disciplinesStr}\n\n*Brief:* ${brief}`);
@@ -1119,9 +1128,9 @@ Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
         <div style="background: var(--surface-inset, #F5F3EF); border: 1px solid var(--primary, #1A1A1A); border-radius: var(--radius-sm, 2px); padding: 1.5rem; animation: fadeIn 0.3s ease;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--hairline, rgba(0,0,0,0.1)); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2e7d32;"></span>
-              <span style="font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--primary);">
-                ENQUIRY DISPATCHED TO DIGITALWESTON@OUTLOOK.COM
+              <span id="enquiry-status-dot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2e7d32;"></span>
+              <span id="enquiry-status-label" style="font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--primary);">
+                ENQUIRY SENT DIRECTLY TO DIGITALWESTON@OUTLOOK.COM
               </span>
             </div>
             <span style="font-family: var(--font-mono, monospace); font-size: 10px; color: var(--text-muted);">
@@ -1129,8 +1138,8 @@ Studio Lines   : +91 98670 09590 / +91 92252 55941 (WhatsApp)
             </span>
           </div>
 
-          <p style="font-size: 13.5px; line-height: 1.6; color: var(--on-surface); margin-bottom: 1rem;">
-            Thank you, <strong>${name}</strong>. Your enquiry${org ? ` for <strong>${org}</strong>` : ''} has been formatted and staged for direct review by the principal craftsmen at Weston Digital.
+          <p style="font-size: 13px; line-height: 1.5; color: var(--on-surface); margin-bottom: 0.85rem;">
+            Thank you, <strong>${name}</strong>. Your enquiry${org ? ` for <strong>${org}</strong>` : ''} has been sent directly to our Outlook inbox (<strong>digitalweston@outlook.com</strong>). If you'd also like to connect personally on DM, click a WhatsApp number below:
           </p>
 
           <div style="background: rgba(0,0,0,0.03); border: 1px solid var(--hairline); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-family: var(--font-mono, monospace); font-size: 11px; line-height: 1.6; color: var(--on-surface-variant); white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
@@ -1138,16 +1147,16 @@ ${structuredBrief}
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-            <a href="${mailtoUrl}" class="btn btn-primary" style="padding: 0.55rem 1.1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none;">
-              OPEN IN MAIL CLIENT ↗
+            <a href="${outlookWebUrl}" id="enquiry-outlook-fallback" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="display: none; padding: 0.5rem 0.95rem; font-size: 10.5px; letter-spacing: 0.06em; text-decoration: none;">
+              OPEN OUTLOOK WEB ↗
             </a>
             <a href="${waUrl1}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              WHATSAPP LINE 1 ↗
+              DM +91 98670 09590 ↗
             </a>
             <a href="${waUrl2}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              WHATSAPP LINE 2 ↗
+              DM +91 92252 55941 ↗
             </a>
             <button type="button" class="btn btn-secondary" id="copy-brief-btn" style="padding: 0.55rem 1rem; font-size: 11px; letter-spacing: 0.08em;">
               COPY DOSSIER
